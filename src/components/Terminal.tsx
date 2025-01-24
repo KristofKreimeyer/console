@@ -1,79 +1,133 @@
-import { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import Themes from "../../themes.json";
+import { theme } from "../utils/theme";
 
 const Terminal: React.FC = () => {
-  const [output, setOutput] = useState<string[]>([]);
+  const [output, setOutput] = useState<{ command: string; result: string }[]>(
+    []
+  );
   const [input, setInput] = useState<string>("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const hasInitialized = useRef(false);
+  const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0]>(
+    Themes[0]
+  ); // Standard: 3024Day
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInput(e.target.value);
-  };
-
-  const handleInputSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      processCommand(input);
-      setInput("");
+  useEffect(() => {
+    if (!hasInitialized.current) {
+      processCommand("hello");
+      hasInitialized.current = true; // Markiert den Effekt als ausgeführt
     }
-  };
+    // Fokus auf das aktive Eingabefeld setzen
+    inputRef.current?.focus();
+  }, []);
 
   const processCommand = (command: string) => {
-    // Beispiel für einfache Befehlsverarbeitung
+    const [cmd, ...args] = command.split(" ");
+
+    if (cmd === "theme") {
+      theme(args, (selectedTheme) => {
+        const theme = Themes.find(
+          (t) => t.name.toLowerCase() === selectedTheme.toLowerCase()
+        );
+        if (theme) {
+          setCurrentTheme(theme);
+          return `Theme set to ${theme.name}`;
+        } else {
+          return `Theme "${selectedTheme}" not found. Type "theme ls" to see all themes.`;
+        }
+      })
+        .then((result) => {
+          setOutput((prev) => [...prev, { command, result }]);
+        })
+        .catch((err) => {
+          setOutput((prev) => [...prev, { command, result: err.message }]);
+        });
+      return;
+    }
+
     let response = "";
     switch (command.toLowerCase()) {
       case "help":
         response = "Available commands: help, clear, about";
         break;
-      case "clear":
-        setOutput([]);
-        return;
       case "about":
         response = "This is a console-like web app built with React.";
         break;
-      case "projects":
-        response = "Projects: Project A, Project B, Project C";
-        break;
-      case "contact":
-        response = "Contact: Email - example@example.com";
+      case "clear":
+        setOutput([]);
+        return;
+      case "hello":
+        response =
+          'Welcome to the terminal! Type "help" to see available commands.';
         break;
       default:
         response = `Unknown command: ${command}`;
     }
-    setOutput((prevOutput) => [...prevOutput, `> ${command}`, response]);
+    setOutput((prev) => [...prev, { command, result: response }]);
+  };
+
+  const handleInputSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      processCommand(input);
+      setInput(""); // Eingabe leeren
+    }
   };
 
   return (
     <div
       style={{
-        backgroundColor: "#0d0d0d",
-        color: "#00ff00",
+        backgroundColor: currentTheme.background,
+        color: currentTheme.foreground,
         fontFamily: "Fira Code, monospace",
         padding: "20px",
         height: "100vh",
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
+        overflowY: "auto",
       }}
     >
-      <div style={{ flex: 1, overflowY: "auto", padding: "10px" }}>
-        {output.map((line, index) => (
-          <p key={index} style={{ margin: 0 }}>
-            {line}
-          </p>
-        ))}
+      {output.map((line, index) => (
+        <div key={index}>
+          <div className="flex">
+            <h2>
+              <span style={{ color: currentTheme.yellow }}>guest</span>
+              <span style={{ color: currentTheme.white }}>@</span>
+              <span style={{ color: currentTheme.green }}>
+                kristofkreimeyer.de
+              </span>
+              <span style={{ color: currentTheme.white }}>:~$</span>
+            </h2>
+            <span className="ml-2">{line.command}</span>
+          </div>
+          <p>{line.result}</p>
+        </div>
+      ))}
+      <div className="flex items-center justify-center">
+        <h2>
+          <span style={{ color: currentTheme.yellow }}>guest</span>
+          <span style={{ color: currentTheme.white }}>@</span>
+          <span style={{ color: currentTheme.green }}>kristofkreimeyer.de</span>
+          <span style={{ color: currentTheme.white }}>:~$</span>
+        </h2>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleInputSubmit}
+          ref={inputRef}
+          style={{
+            backgroundColor: currentTheme.background,
+            color: currentTheme.foreground,
+            border: "none",
+            outline: "none",
+            fontFamily: "inherit",
+            fontSize: "16px",
+            width: "80%",
+            marginLeft: "10px",
+            caretColor: currentTheme.cursorColor,
+          }}
+          autoFocus
+        />
       </div>
-      <input
-        type="text"
-        style={{
-          backgroundColor: "transparent",
-          color: "#00ff00",
-          border: "none",
-          outline: "none",
-          fontFamily: "inherit",
-          fontSize: "16px",
-        }}
-        placeholder="Type a command..."
-        onChange={handleInputChange}
-        onKeyDown={handleInputSubmit}
-      />
     </div>
   );
 };

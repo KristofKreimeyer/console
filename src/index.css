@@ -12,7 +12,3 @@ body {
 ::placeholder {
   color: #555;
 }
-
-input {
-  caret-color: #00ff00;
-}
