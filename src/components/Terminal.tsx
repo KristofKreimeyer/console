@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Themes from "../../themes.json";
 import { theme } from "../utils/theme";
+import { handleTabCompletion } from "../utils/tabCompletion";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -118,6 +119,9 @@ const Terminal: React.FC = () => {
     if (e.key === "Enter") {
       processCommand(input);
       setInput(""); // Eingabe leeren
+    } else if (e.key === "Tab") {
+      e.preventDefault(); // Verhindert das Standardverhalten des Tabs
+      handleTabCompletion(input, setInput, setOutput);
     }
   };
 
