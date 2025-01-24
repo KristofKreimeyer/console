@@ -9,9 +9,35 @@ const Terminal: React.FC = () => {
   const [input, setInput] = useState<string>("");
   const inputRef = useRef<HTMLInputElement>(null);
   const hasInitialized = useRef(false);
-  const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0]>(
-    Themes[0]
-  ); // Standard: 3024Day
+  const getDefaultTheme = () => {
+    const prefersDarkMode = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+    const theme = prefersDarkMode
+      ? Themes.find((t) => t.name.toLowerCase() === "3024night")
+      : Themes.find((t) => t.name.toLowerCase() === "3024day");
+    return theme || Themes[0]; // Fallback: Erstes Theme in der Liste
+  };
+
+  const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
+    getDefaultTheme()
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = () => {
+      const prefersDarkMode = mediaQuery.matches;
+      setCurrentTheme(
+        prefersDarkMode
+          ? Themes.find((t) => t.name.toLowerCase() === "3024night") ||
+              Themes[0]
+          : Themes.find((t) => t.name.toLowerCase() === "3024day") || Themes[0]
+      );
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   useEffect(() => {
     if (!hasInitialized.current) {
@@ -77,8 +103,8 @@ const Terminal: React.FC = () => {
   return (
     <div
       style={{
-        backgroundColor: currentTheme.background,
-        color: currentTheme.foreground,
+        backgroundColor: currentTheme?.background,
+        color: currentTheme?.foreground,
         fontFamily: "Fira Code, monospace",
         padding: "20px",
         height: "100vh",
@@ -89,12 +115,12 @@ const Terminal: React.FC = () => {
         <div key={index}>
           <div className="flex">
             <h2>
-              <span style={{ color: currentTheme.yellow }}>guest</span>
-              <span style={{ color: currentTheme.white }}>@</span>
-              <span style={{ color: currentTheme.green }}>
+              <span style={{ color: currentTheme?.yellow }}>guest</span>
+              <span style={{ color: currentTheme?.white }}>@</span>
+              <span style={{ color: currentTheme?.green }}>
                 kristofkreimeyer.de
               </span>
-              <span style={{ color: currentTheme.white }}>:~$</span>
+              <span style={{ color: currentTheme?.white }}>:~$</span>
             </h2>
             <span className="ml-2">{line.command}</span>
           </div>
@@ -103,10 +129,12 @@ const Terminal: React.FC = () => {
       ))}
       <div className="flex items-center justify-center">
         <h2>
-          <span style={{ color: currentTheme.yellow }}>guest</span>
-          <span style={{ color: currentTheme.white }}>@</span>
-          <span style={{ color: currentTheme.green }}>kristofkreimeyer.de</span>
-          <span style={{ color: currentTheme.white }}>:~$</span>
+          <span style={{ color: currentTheme?.yellow }}>guest</span>
+          <span style={{ color: currentTheme?.white }}>@</span>
+          <span style={{ color: currentTheme?.green }}>
+            kristofkreimeyer.de
+          </span>
+          <span style={{ color: currentTheme?.white }}>:~$</span>
         </h2>
         <input
           type="text"
@@ -115,15 +143,15 @@ const Terminal: React.FC = () => {
           onKeyDown={handleInputSubmit}
           ref={inputRef}
           style={{
-            backgroundColor: currentTheme.background,
-            color: currentTheme.foreground,
+            backgroundColor: currentTheme?.background,
+            color: currentTheme?.foreground,
             border: "none",
             outline: "none",
             fontFamily: "inherit",
             fontSize: "16px",
             width: "80%",
             marginLeft: "10px",
-            caretColor: currentTheme.cursorColor,
+            caretColor: currentTheme?.cursorColor,
           }}
           autoFocus
         />
