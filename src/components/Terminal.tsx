@@ -18,10 +18,10 @@ const Terminal: React.FC = () => {
       : Themes.find((t) => t.name.toLowerCase() === "3024day");
     return theme || Themes[0]; // Fallback: Erstes Theme in der Liste
   };
-
   const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
     getDefaultTheme()
   );
+  const [username, setUsername] = useState("guest");
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -46,6 +46,9 @@ const Terminal: React.FC = () => {
     }
     // Fokus auf das aktive Eingabefeld setzen
     inputRef.current?.focus();
+    if (localStorage.getItem("username")) {
+      setUsername(localStorage.getItem("username") || "guest");
+    }
   }, []);
 
   const processCommand = (command: string) => {
@@ -72,10 +75,28 @@ const Terminal: React.FC = () => {
       return;
     }
 
+    if (cmd === "set" && args[0] === "name") {
+      if (args.length < 2) {
+        setOutput((prev) => [
+          ...prev,
+          { command, result: "Error: Please provide a name." },
+        ]);
+        return;
+      }
+      const newName = args.slice(1).join(" ");
+      setUsername(newName); // Benutzernamen aktualisieren
+      localStorage.setItem("username", newName); // Benutzernamen speichern
+      setOutput((prev) => [
+        ...prev,
+        { command, result: `Username updated to "${newName}".` },
+      ]);
+      return;
+    }
+
     let response = "";
     switch (command.toLowerCase()) {
       case "help":
-        response = "Available commands: help, clear, about";
+        response = "Available commands: help, clear, about, theme, set name";
         break;
       case "about":
         response = "This is a console-like web app built with React.";
@@ -115,7 +136,7 @@ const Terminal: React.FC = () => {
         <div key={index}>
           <div className="flex">
             <h2>
-              <span style={{ color: currentTheme?.yellow }}>guest</span>
+              <span style={{ color: currentTheme?.yellow }}>{username}</span>
               <span style={{ color: currentTheme?.white }}>@</span>
               <span style={{ color: currentTheme?.green }}>
                 kristofkreimeyer.de
@@ -129,7 +150,7 @@ const Terminal: React.FC = () => {
       ))}
       <div className="flex items-center justify-center">
         <h2>
-          <span style={{ color: currentTheme?.yellow }}>guest</span>
+          <span style={{ color: currentTheme?.yellow }}>{username}</span>
           <span style={{ color: currentTheme?.white }}>@</span>
           <span style={{ color: currentTheme?.green }}>
             kristofkreimeyer.de
