@@ -18,7 +18,12 @@ export const useThemeListener = (
       );
     };
 
+    // Initiale Überprüfung und Listener hinzufügen
+    handleChange();
     mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
   }, [setCurrentTheme]);
 };
