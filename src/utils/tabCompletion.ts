@@ -3,6 +3,7 @@ const bin: Record<string, () => string> = {
   clear: () => "Clears the terminal.",
   about: () => "Shows information about the app.",
   theme: () => "Change the terminal theme.",
+  socials: () => "Open social media profiles.",
   "set name": () => "Set the username.",
 };
 

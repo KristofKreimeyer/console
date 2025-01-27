@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Themes from "../../themes.json";
 import { theme } from "../utils/theme";
 import { handleTabCompletion } from "../utils/tabCompletion";
+import { instagram, github, linkedin } from "../utils/socials";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -52,8 +53,26 @@ const Terminal: React.FC = () => {
     }
   }, []);
 
-  const processCommand = (command: string) => {
+  const processCommand = async (command: string) => {
     const [cmd, ...args] = command.split(" ");
+
+    if (cmd === "instagram") {
+      const result = await instagram();
+      setOutput((prev) => [...prev, { command, result }]);
+      return;
+    }
+
+    if (cmd === "github") {
+      const result = await github();
+      setOutput((prev) => [...prev, { command, result }]);
+      return;
+    }
+
+    if (cmd === "linkedin") {
+      const result = await linkedin();
+      setOutput((prev) => [...prev, { command, result }]);
+      return;
+    }
 
     if (cmd === "theme") {
       theme(args, (selectedTheme) => {
@@ -97,8 +116,17 @@ const Terminal: React.FC = () => {
     let response = "";
     switch (command.toLowerCase()) {
       case "help":
-        response = "Available commands: help, clear, about, theme, set name";
+        response = `Available commands:
+          - help: Shows this help message.
+          - clear: Clears the terminal.
+          - about: Shows information about the app.
+          - theme: Change the terminal theme.
+          - set name [name]: Set your username.
+          - instagram: Opens the Instagram profile.
+          - github: Opens the GitHub profile.
+          - linkedin: Opens the LinkedIn profile.`;
         break;
+
       case "about":
         response = "This is a console-like web app built with React.";
         break;
@@ -149,7 +177,9 @@ const Terminal: React.FC = () => {
             </h2>
             <span className="ml-2">{line.command}</span>
           </div>
-          <p>{line.result}</p>
+          <p className="whitespace-pre-line leading-tight text-base">
+            {line.result}
+          </p>
         </div>
       ))}
       <div className="flex items-center justify-center">
