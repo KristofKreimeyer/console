@@ -1,4 +1,4 @@
-// types.ts
+import Themes from "../../themes.json";
 export interface OutputEntry {
   command: string;
   result: string;
@@ -27,7 +27,20 @@ export interface Theme {
   cursorColor: string;
 }
 
-export interface TerminalState {
-  output: OutputEntry[];
+export interface InputProps {
   input: string;
+  setInput: React.Dispatch<React.SetStateAction<string>>;
+  setOutput: React.Dispatch<
+    React.SetStateAction<{ command: string; result: string }[]>
+  >;
+  setCurrentTheme: React.Dispatch<
+    React.SetStateAction<(typeof Themes)[0] | null>
+  >;
+  setUsername: React.Dispatch<React.SetStateAction<string>>;
+  currentTheme: {
+    background: string;
+    foreground: string;
+    cursorColor: string;
+  } | null;
+  inputRef: React.RefObject<HTMLInputElement>;
 }

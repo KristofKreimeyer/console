@@ -4,7 +4,7 @@ import Prompt from "./Prompt";
 import Output from "./Output";
 import { processCommand } from "../utils/command";
 import { getDefaultTheme } from "../utils/getDefaultTheme";
-import { handleInputSubmit } from "../utils/handleInput";
+import Input from "./Input";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -58,28 +58,14 @@ const Terminal: React.FC = () => {
       <Output output={output} username={username} currentTheme={currentTheme} />
       <div className="flex items-center justify-center">
         <Prompt username={username} currentTheme={currentTheme} />
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) =>
-            handleInputSubmit(
-              e,
-              input,
-              setInput,
-              setOutput,
-              setCurrentTheme,
-              setUsername
-            )
-          }
-          ref={inputRef}
-          className="border-none outline-none text-base w-full ml-3"
-          style={{
-            backgroundColor: currentTheme?.background,
-            color: currentTheme?.foreground,
-            caretColor: currentTheme?.cursorColor,
-          }}
-          autoFocus
+        <Input
+          input={input}
+          setInput={setInput}
+          setOutput={setOutput}
+          setCurrentTheme={setCurrentTheme}
+          setUsername={setUsername}
+          currentTheme={currentTheme}
+          inputRef={inputRef}
         />
       </div>
     </div>
