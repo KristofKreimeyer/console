@@ -1,21 +1,16 @@
 import { useEffect } from "react";
-import Themes from "../../themes.json";
+import { getThemeByPreference } from "../utils/getThemeByPreference";
 
 export const useThemeListener = (
   setCurrentTheme: React.Dispatch<
-    React.SetStateAction<(typeof Themes)[0] | null>
+    React.SetStateAction<ReturnType<typeof getThemeByPreference> | null>
   >
 ) => {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = () => {
       const prefersDarkMode = mediaQuery.matches;
-      setCurrentTheme(
-        prefersDarkMode
-          ? Themes.find((t) => t.name.toLowerCase() === "3024night") ||
-              Themes[0]
-          : Themes.find((t) => t.name.toLowerCase() === "3024day") || Themes[0]
-      );
+      setCurrentTheme(getThemeByPreference(prefersDarkMode));
     };
 
     // Initiale Überprüfung und Listener hinzufügen

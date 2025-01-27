@@ -23,6 +23,8 @@ const Terminal: React.FC = () => {
   useThemeListener(setCurrentTheme);
   useInitializeTerminal(setOutput, setCurrentTheme, setUsername, inputRef);
 
+  console.log(currentTheme);
+
   return (
     <div
       className="p-5 h-screen overflow-y-auto"
