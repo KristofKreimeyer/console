@@ -3,10 +3,7 @@
 @tailwind utilities;
 
 body {
-  margin: 0;
-  background-color: #0d0d0d;
-  color: #00ff00;
-  font-family: "Fira Code", monospace;
+  font-family: "Press Start 2P", monospace;
 }
 
 ::placeholder {

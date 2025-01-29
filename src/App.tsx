@@ -1,9 +1,9 @@
-import Terminal from "./components/Terminal";
+import StartScreen from "./components/StartScreen";
 
 function App() {
   return (
     <>
-      <Terminal />
+      <StartScreen />
     </>
   );
 }
