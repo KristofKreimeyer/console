@@ -53,38 +53,17 @@ const StartScreen: React.FC = () => {
             >
               Start
             </button>
-
-            {/* Lichtreflexionseffekt für den Startbildschirm */}
-            <div
-              className="absolute top-0 left-1/2 w-3/4 h-2 opacity-50"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.5), rgba(255,255,255,0.1))",
-                transform: "translateX(-50%)",
-              }}
-            ></div>
           </div>
         </motion.div>
       ) : (
         <motion.div
-          className="fixed top-0 left-0 w-full h-full flex justify-center items-center"
+          className="fixed top-0 left-0 w-full h-full flex items-center"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1 }}
           style={{ backgroundColor: theme.background }}
         >
-          {/* Terminal mit subtilem Lichtreflexionseffekt */}
-          <div className="relative w-full h-full flex items-center">
-            <Terminal />
-            <div
-              className="absolute top-0 left-1/2 w-1/2 h-1 opacity-30"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.3), rgba(255,255,255,0.05))",
-                transform: "translateX(-50%)",
-              }}
-            ></div>
-          </div>
+          <Terminal />
         </motion.div>
       )}
     </AnimatePresence>
