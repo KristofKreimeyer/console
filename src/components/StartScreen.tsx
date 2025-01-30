@@ -57,7 +57,7 @@ const StartScreen: React.FC = () => {
         </motion.div>
       ) : (
         <motion.div
-          className="fixed top-0 left-0 w-full h-full flex items-center"
+          className="relative top-0 left-0 w-full h-full"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1 }}

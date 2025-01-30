@@ -9,3 +9,25 @@ body {
 ::placeholder {
   color: #555;
 }
+
+@keyframes scanline {
+  100% {
+    transform: translateY(100%);
+    opacity: 0.1;
+  }
+}
+.scanline {
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(0, 0, 0, 0.08) 50%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  mix-blend-mode: overlay;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.2;
+  animation: scanline 2.5s linear infinite;
+}
