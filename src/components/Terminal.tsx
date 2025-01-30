@@ -9,6 +9,7 @@ import { useThemeListener } from "../hooks/useThemeListener";
 import { useInitializeTerminal } from "../hooks/useInitializeTerminal";
 import { useBootSequence } from "../hooks/useBootSequence";
 import { getHistory } from "../utils/history";
+import { useSystemMessages } from "../hooks/useSystemMessages";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -28,6 +29,7 @@ const Terminal: React.FC = () => {
   useThemeListener(setCurrentTheme);
   useInitializeTerminal(setOutput, setCurrentTheme, setUsername, inputRef);
   useBootSequence();
+  useSystemMessages(setOutput);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowUp") {
