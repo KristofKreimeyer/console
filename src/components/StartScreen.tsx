@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Terminal from "./Terminal";
 import { getThemeByPreference } from "../utils/getThemeByPreference";
+import { FormattedMessage } from "react-intl";
 
 const StartScreen: React.FC = () => {
   const [showTerminal, setShowTerminal] = useState(false);
@@ -28,13 +29,17 @@ const StartScreen: React.FC = () => {
             style={{
               backgroundColor: theme.brightBlack,
               borderColor: theme.white,
-              color: theme.white,
+              color: theme.brightWhite,
               fontFamily: "'Press Start 2P', monospace",
               boxShadow: `0px 0px 10px 2px ${theme.green}`,
             }}
           >
-            <h1 className="text-3xl">🎮 Pixel Console</h1>
-            <p className="my-2 text-lg">Press "Start" to enter the console</p>
+            <h1 className="text-3xl">
+              <FormattedMessage id="startScreen.headline" />
+            </h1>
+            <p className="my-2 text-lg">
+              <FormattedMessage id="startScreen.subheadline" />
+            </p>
             <button
               onClick={() => {
                 setShowTerminal(true);

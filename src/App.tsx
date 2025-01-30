@@ -4,7 +4,9 @@ import Terminal from "./components/Terminal";
 function App() {
   const hasBooted = localStorage.getItem("hasBooted") === "true";
 
-  return <>{!hasBooted ? <StartScreen /> : <Terminal />}</>;
+  console.log(hasBooted);
+
+  return <>{hasBooted ? <StartScreen /> : <Terminal />}</>;
 }
 
 export default App;
