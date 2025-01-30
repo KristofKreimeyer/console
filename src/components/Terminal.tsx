@@ -10,6 +10,8 @@ import { useInitializeTerminal } from "../hooks/useInitializeTerminal";
 import { useBootSequence } from "../hooks/useBootSequence";
 import { getHistory } from "../utils/history";
 import { useSystemMessages } from "../hooks/useSystemMessages";
+import { useScreensaver } from "../hooks/useScreensaver";
+import ScreensaverComponent from "./Screensaver";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -25,11 +27,17 @@ const Terminal: React.FC = () => {
     getDefaultTheme()
   );
   const [username, setUsername] = useState("guest");
+  const [showScreensaver, setShowScreensaver] = useState(false);
 
   useThemeListener(setCurrentTheme);
   useInitializeTerminal(setOutput, setCurrentTheme, setUsername, inputRef);
   useBootSequence();
   useSystemMessages(setOutput);
+  useScreensaver(setShowScreensaver);
+
+  if (showScreensaver) {
+    return <ScreensaverComponent setShowScreensaver={setShowScreensaver} />;
+  }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowUp") {
