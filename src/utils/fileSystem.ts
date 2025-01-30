@@ -1,8 +1,5 @@
-type FileSystemNode = {
-  [key: string]: FileSystemNode | string;
-};
-
-export const fileSystem: FileSystemNode = {
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const fileSystem: Record<string, any> = {
   home: {
     "README.md":
       "Welcome to the virtual terminal! Use 'help' to see available commands.",
@@ -29,9 +26,9 @@ export const navigate = (dir: string): string | null => {
   return null;
 };
 
-export const listFiles = (): string => {
+export const listFiles = (): string[] => {
   const dir = getCurrentDirectory();
-  return Object.keys(dir).join("  ");
+  return Object.keys(dir);
 };
 
 export const readFile = (filename: string): string => {
@@ -69,11 +66,15 @@ export const deleteFileOrDirectory = (name: string): string => {
   return `rm: cannot remove ‘${name}’: No such file or directory`;
 };
 
-const getCurrentDirectory = (): FileSystemNode => {
+const getCurrentDirectory = (): Record<string, any> => {
   return currentPath.reduce((dir, subPath) => {
     if (typeof dir === "object" && subPath in dir) {
-      return dir[subPath] as FileSystemNode;
+      return dir[subPath] as Record<string, any>;
     }
     return {};
   }, fileSystem);
+};
+
+export const getFileAndFolderNames = (): string[] => {
+  return listFiles();
 };
