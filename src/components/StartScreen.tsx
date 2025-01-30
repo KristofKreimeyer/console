@@ -36,7 +36,9 @@ const StartScreen: React.FC = () => {
             <h1 className="text-3xl">🎮 Pixel Console</h1>
             <p className="my-2 text-lg">Press "Start" to enter the console</p>
             <button
-              onClick={() => setShowTerminal(true)}
+              onClick={() => {
+                setShowTerminal(true);
+              }}
               className="mt-4 p-2 rounded border-4 cursor-pointer uppercase text-base"
               style={{
                 backgroundColor: theme.brightGreen,
