@@ -6,7 +6,7 @@ function App() {
 
   console.log(hasBooted);
 
-  return <>{hasBooted ? <StartScreen /> : <Terminal />}</>;
+  return <>{!hasBooted ? <StartScreen /> : <Terminal />}</>;
 }
 
 export default App;

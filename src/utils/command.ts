@@ -25,7 +25,6 @@ const saveFileSystem = () => {
   if (storedFS) {
     Object.assign(fileSystem, JSON.parse(storedFS));
   }
-  localStorage.setItem("hasBooted", "true"); // Setze hasBooted auf true
 })();
 
 export const processCommand = async (
