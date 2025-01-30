@@ -1,7 +1,29 @@
-// command.ts
 import Themes from "../../themes.json";
 import { theme } from "../utils/theme";
 import { instagram, github, linkedin } from "./socials";
+import {
+  navigate,
+  listFiles,
+  readFile,
+  createFile,
+  createDirectory,
+  deleteFileOrDirectory,
+  currentPath,
+  fileSystem,
+} from "./fileSystem";
+
+// Persist FileSystem in localStorage
+const saveFileSystem = () => {
+  localStorage.setItem("fileSystem", JSON.stringify(fileSystem));
+};
+
+// Load FileSystem on initialization
+(() => {
+  const storedFS = localStorage.getItem("fileSystem");
+  if (storedFS) {
+    Object.assign(fileSystem, JSON.parse(storedFS));
+  }
+})();
 
 export const processCommand = async (
   command: string,
@@ -45,8 +67,8 @@ export const processCommand = async (
       return;
     }
     const newName = args.slice(1).join(" ");
-    setUsername(newName); // Benutzernamen aktualisieren
-    localStorage.setItem("username", newName); // Benutzernamen speichern
+    setUsername(newName);
+    localStorage.setItem("username", newName);
     setOutput((prev) => [
       ...prev,
       { command, result: `Username updated to "${newName}".` },
@@ -75,7 +97,7 @@ export const processCommand = async (
   let response = "";
   switch (cmd.toLowerCase()) {
     case "help":
-      response = `Available commands:\n  - help: Shows this help message.\n  - clear: Clears the terminal.\n  - about: Shows information about the app.\n  - theme: Change the terminal theme.\n  - set name [name]: Set your username.\n  - instagram: Opens the Instagram profile.\n  - github: Opens the GitHub profile.\n  - linkedin: Opens the LinkedIn profile.`;
+      response = `Available commands:\n  - help: Shows this help message.\n  - clear: Clears the terminal.\n  - about: Shows information about the app.\n  - theme: Change the terminal theme.\n  - set name [name]: Set your username.\n  - instagram: Opens the Instagram profile.\n  - github: Opens the GitHub profile.\n  - linkedin: Opens the LinkedIn profile.\n  - ls: List files and directories.\n  - cd [dir]: Change directory.\n  - cat [file]: Read file content.\n  - touch [file]: Create a new file.\n  - mkdir [dir]: Create a new directory.\n  - rm [name]: Remove a file or directory.\n  - pwd: Show current directory path.\n  - echo "text" > file: Write text to a file.`;
       break;
     case "about":
       response = "This is a console-like web app built with React.";
@@ -87,9 +109,49 @@ export const processCommand = async (
       response =
         'Welcome to the terminal! Type "help" to see available commands.';
       break;
+    case "ls":
+      response = listFiles();
+      break;
+    case "cd":
+      response =
+        args.length === 0 ? "cd: missing argument" : navigate(args[0]) || "";
+      break;
+    case "cat":
+      response =
+        args.length === 0 ? "cat: missing argument" : readFile(args[0]);
+      break;
+    case "touch":
+      response =
+        args.length === 0 ? "touch: missing argument" : createFile(args[0]);
+      break;
+    case "mkdir":
+      response =
+        args.length === 0
+          ? "mkdir: missing argument"
+          : createDirectory(args[0]);
+      break;
+    case "rm":
+      response =
+        args.length === 0
+          ? "rm: missing argument"
+          : deleteFileOrDirectory(args[0]);
+      break;
+    case "pwd":
+      response = `/${currentPath.join("/")}`;
+      break;
+    case "echo":
+      if (args.length < 3 || args[args.length - 2] !== ">") {
+        response = 'Usage: echo "text" > filename';
+      } else {
+        const filename = args[args.length - 1];
+        const text = args.slice(0, args.length - 2).join(" ");
+        response = createFile(filename, text);
+      }
+      break;
     default:
-      response = `Unknown command: ${cmd}`;
+      response = `Unknown command: ${command}`;
   }
 
+  saveFileSystem(); // Speichert das Dateisystem nach jeder Änderung
   setOutput((prev) => [...prev, { command, result: response }]);
 };
