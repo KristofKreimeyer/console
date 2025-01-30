@@ -8,6 +8,7 @@ import { getDefaultTheme } from "../utils/getDefaultTheme";
 import { useThemeListener } from "../hooks/useThemeListener";
 import { useInitializeTerminal } from "../hooks/useInitializeTerminal";
 import { useBootSequence } from "../hooks/useBootSequence";
+import { getHistory } from "../utils/history";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -16,6 +17,8 @@ const Terminal: React.FC = () => {
   const [input, setInput] = useState<string>("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isBooting, bootOutput] = useBootSequence();
+  const [historyIndex, setHistoryIndex] = useState<number | null>(null);
+  const history = getHistory();
 
   const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
     getDefaultTheme()
@@ -25,6 +28,25 @@ const Terminal: React.FC = () => {
   useThemeListener(setCurrentTheme);
   useInitializeTerminal(setOutput, setCurrentTheme, setUsername, inputRef);
   useBootSequence();
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowUp") {
+      if (history.length > 0) {
+        const newIndex =
+          historyIndex === null
+            ? history.length - 1
+            : Math.max(0, historyIndex - 1);
+        setHistoryIndex(newIndex);
+        setInput(history[newIndex]);
+      }
+    } else if (e.key === "ArrowDown") {
+      if (history.length > 0 && historyIndex !== null) {
+        const newIndex = Math.min(history.length, historyIndex + 1);
+        setHistoryIndex(newIndex);
+        setInput(history[newIndex] || "");
+      }
+    }
+  };
 
   return (
     <motion.div
@@ -63,6 +85,8 @@ const Terminal: React.FC = () => {
               setUsername={setUsername}
               currentTheme={currentTheme}
               inputRef={inputRef}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
             />
           </div>
         </>

@@ -43,4 +43,6 @@ export interface InputProps {
     cursorColor: string;
   } | null;
   inputRef: React.RefObject<HTMLInputElement>;
+  onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
