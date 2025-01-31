@@ -14,6 +14,7 @@ import {
 } from "./fileSystem";
 import { getHistory, addToHistory } from "./history";
 import React from "react";
+import config from "../../config.json";
 
 // Persist FileSystem in localStorage
 const saveFileSystem = () => {
@@ -135,6 +136,22 @@ export const processCommand = async (
         ? [...prev, { command, result: `Username updated to "${newName}".` }]
         : [{ command, result: `Username updated to "${newName}".` }]
     );
+    return;
+  }
+
+  if (cmd === "email") {
+    const emailAddress = config.email;
+    window.location.href = `mailto:${emailAddress}`;
+    setOutput((prev) => [
+      ...prev,
+      {
+        command,
+        result: intl.formatMessage(
+          { id: "commands.email" },
+          { email: emailAddress }
+        ),
+      },
+    ]);
     return;
   }
 

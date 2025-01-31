@@ -32,5 +32,6 @@
   "commands.mkdirMissing": "mkdir: fehlendes Argument",
   "commands.rmMissing": "rm: fehlendes Argument",
   "commands.currentDir": "Aktuelles Verzeichnis: {path}",
-  "screensaver.text": "BILDSCHIRMSCHONER AKTIV - ZUM BEENDEN EINE BELIEBIGE TASTE DRÜCKEN"
+  "screensaver.text": "BILDSCHIRMSCHONER AKTIV - ZUM BEENDEN EINE BELIEBIGE TASTE DRÜCKEN",
+  "commands.email": "Öffnen des E-Mail-Clients für {email}"
 }

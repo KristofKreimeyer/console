@@ -32,5 +32,6 @@
   "commands.mkdirMissing": "mkdir: missing argument",
   "commands.rmMissing": "rm: missing argument",
   "commands.currentDir": "Current directory: {path}",
-  "screensaver.text": "SCREENSAVER ACTIVE - PRESS ANY KEY TO EXIT"
+  "screensaver.text": "SCREENSAVER ACTIVE - PRESS ANY KEY TO EXIT",
+  "commands.email": "Opening email client for {email}"
 }
