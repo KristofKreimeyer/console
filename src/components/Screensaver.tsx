@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { FormattedMessage } from "react-intl";
+import { getThemeByPreference } from "../utils/getThemeByPreference";
 
 interface ScreensaverProps {
   setShowScreensaver: React.Dispatch<React.SetStateAction<boolean>>;
@@ -8,6 +9,12 @@ interface ScreensaverProps {
 const ScreensaverComponent: React.FC<ScreensaverProps> = ({
   setShowScreensaver,
 }) => {
+  // Hole das aktuelle Theme basierend auf der Nutzerpräferenz
+  const prefersDarkMode = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  ).matches;
+  const theme = getThemeByPreference(prefersDarkMode);
+
   useEffect(() => {
     const exitScreensaver = () => setShowScreensaver(false);
 
@@ -21,7 +28,13 @@ const ScreensaverComponent: React.FC<ScreensaverProps> = ({
   }, [setShowScreensaver]);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black text-green-500 text-lg">
+    <div
+      className={`fixed inset-0 flex items-center justify-center text-lg`}
+      style={{
+        backgroundColor: theme.black,
+        color: theme.green,
+      }}
+    >
       <div className="animate-pulse">
         <FormattedMessage id="screensaver.text" />
       </div>
