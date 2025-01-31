@@ -8,10 +8,12 @@ const Input: React.FC<InputProps> = ({
   setOutput,
   setCurrentTheme,
   setUsername,
+  setLanguage,
   currentTheme,
   inputRef,
   onChange,
   onKeyDown,
+  intl,
 }) => {
   return (
     <input
@@ -28,7 +30,9 @@ const Input: React.FC<InputProps> = ({
           setInput,
           setOutput,
           setCurrentTheme,
-          setUsername
+          setUsername,
+          setLanguage,
+          intl
         );
         onKeyDown(e);
       }}

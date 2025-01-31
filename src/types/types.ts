@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Themes from "../../themes.json";
 export interface OutputEntry {
   command: string;
@@ -45,4 +46,6 @@ export interface InputProps {
   inputRef: React.RefObject<HTMLInputElement>;
   onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  setLanguage: React.Dispatch<React.SetStateAction<string>>;
+  intl: any;
 }

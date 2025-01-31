@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
-
-import { asciiLogo } from "../utils/bootMessage";
-import { bootMessages } from "../utils/bootMessage";
+import { asciiLogo, bootMessages, getBootDelay } from "../utils/bootMessage";
 
 export const useBootSequence = () => {
   const [isBooting, setIsBooting] = useState(
@@ -12,19 +10,22 @@ export const useBootSequence = () => {
   useEffect(() => {
     if (!isBooting) return;
 
-    setBootOutput([...asciiLogo]);
+    setBootOutput([...asciiLogo]); // Starte mit dem ASCII-Logo
     let index = 0;
+
     const interval = setInterval(() => {
       setBootOutput((prev) => [...prev, bootMessages[index]]);
       index++;
+
       if (index >= bootMessages.length) {
         clearInterval(interval);
         setTimeout(() => {
-          localStorage.setItem("hasBooted", "true");
           setIsBooting(false);
-        }, 1000);
+          localStorage.setItem("hasBooted", "true");
+        }, getBootDelay()); // Nutzt getBootDelay für die Verzögerung
       }
-    }, 800);
+    }, getBootDelay()); // Zufällige Verzögerung für jede Boot-Nachricht
+
     return () => clearInterval(interval);
   }, [isBooting]);
 

@@ -58,7 +58,7 @@ const StartScreen: React.FC = () => {
                 (e.currentTarget.style.backgroundColor = theme.brightGreen)
               }
             >
-              Start
+              <FormattedMessage id="startScreen.startButton" />
             </button>
           </div>
         </motion.div>

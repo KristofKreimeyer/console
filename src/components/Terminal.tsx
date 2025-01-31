@@ -12,11 +12,13 @@ import { getHistory } from "../utils/history";
 import { useSystemMessages } from "../hooks/useSystemMessages";
 import { useScreensaver } from "../hooks/useScreensaver";
 import ScreensaverComponent from "./Screensaver";
+import { useIntl } from "react-intl";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
     []
   );
+
   const [input, setInput] = useState<string>("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isBooting, bootOutput] = useBootSequence();
@@ -28,9 +30,21 @@ const Terminal: React.FC = () => {
   );
   const [username, setUsername] = useState("guest");
   const [showScreensaver, setShowScreensaver] = useState(false);
+  const intl = useIntl();
+  const [language, setLanguage] = useState<string>(
+    localStorage.getItem("language") || navigator.language.split("-")[0] || "en"
+  );
 
   useThemeListener(setCurrentTheme);
-  useInitializeTerminal(setOutput, setCurrentTheme, setUsername, inputRef);
+  useInitializeTerminal(
+    setOutput,
+    setCurrentTheme,
+    setUsername,
+    setLanguage,
+    inputRef,
+    intl
+  );
+
   useBootSequence();
   useSystemMessages(setOutput);
   useScreensaver(setShowScreensaver);
@@ -97,12 +111,15 @@ const Terminal: React.FC = () => {
               inputRef={inputRef}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
+              setLanguage={setLanguage}
+              intl={intl}
             />
           </div>
         </>
       )}
       {/* Scanline-Effekt */}
       <div className="absolute inset-0 pointer-events-none scanline"></div>
+      <div className="hidden">{language}</div>
     </motion.div>
   );
 };

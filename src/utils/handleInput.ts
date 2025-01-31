@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { OutputEntry } from "../types/types";
 import { processCommand } from "./command";
 import { handleTabCompletion } from "./tabCompletion";
@@ -11,13 +12,23 @@ export const handleInputSubmit = (
   setCurrentTheme: React.Dispatch<
     React.SetStateAction<(typeof Themes)[0] | null>
   >,
-  setUsername: React.Dispatch<React.SetStateAction<string>>
+  setUsername: React.Dispatch<React.SetStateAction<string>>,
+  setLanguage: React.Dispatch<React.SetStateAction<string>>,
+  intl: any
 ) => {
   if (e.key === "Enter") {
-    processCommand(input, setOutput, setCurrentTheme, setUsername);
-    setInput(""); // Eingabe leeren
+    console.log("typeof setLanguage:", typeof setLanguage);
+    processCommand(
+      input,
+      intl,
+      setOutput,
+      setLanguage,
+      setCurrentTheme,
+      setUsername
+    );
+    setInput("");
   } else if (e.key === "Tab") {
-    e.preventDefault(); // Verhindert das Standardverhalten des Tabs
+    e.preventDefault();
     handleTabCompletion(input, setInput, setOutput);
   }
 };

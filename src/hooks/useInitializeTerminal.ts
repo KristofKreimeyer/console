@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { processCommand } from "../utils/command";
 import Themes from "../../themes.json";
+import { IntlShape } from "react-intl";
 
 export const useInitializeTerminal = (
   setOutput: React.Dispatch<
@@ -9,24 +10,31 @@ export const useInitializeTerminal = (
   setCurrentTheme: React.Dispatch<
     React.SetStateAction<(typeof Themes)[0] | null>
   >,
+  setLanguage: React.Dispatch<React.SetStateAction<string>>,
   setUsername: React.Dispatch<React.SetStateAction<string>>,
-  inputRef: React.RefObject<HTMLInputElement>
+  inputRef: React.RefObject<HTMLInputElement>,
+  intl: IntlShape
 ) => {
   const hasInitialized = useRef(false);
 
   useEffect(() => {
     if (!hasInitialized.current) {
-      processCommand("hello", setOutput, setCurrentTheme, setUsername);
-      hasInitialized.current = true; // Markiert den Effekt als ausgeführt
+      processCommand(
+        "hello",
+        intl,
+        setOutput,
+        setLanguage,
+        setCurrentTheme,
+        setUsername
+      );
+      hasInitialized.current = true;
     }
 
-    // Setzt den Fokus auf das Eingabefeld
     inputRef.current?.focus();
 
-    // Benutzernamen aus localStorage laden
     const storedUsername = localStorage.getItem("username");
     if (storedUsername) {
       setUsername(storedUsername || "guest");
     }
-  }, [setOutput, setCurrentTheme, setUsername, inputRef]);
+  }, [setOutput, setCurrentTheme, setLanguage, setUsername, inputRef, intl]); // intl in den Dependencies
 };

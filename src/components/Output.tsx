@@ -1,4 +1,5 @@
 import React from "react";
+import Prompt from "./Prompt";
 
 interface OutputProps {
   output: { command: string; result: string }[];
@@ -16,14 +17,7 @@ const Output: React.FC<OutputProps> = ({ output, username, currentTheme }) => {
       {output.map((line, index) => (
         <div key={index}>
           <div className="flex">
-            <h2>
-              <span style={{ color: currentTheme?.yellow }}>{username}</span>
-              <span style={{ color: currentTheme?.white }}>@</span>
-              <span style={{ color: currentTheme?.green }}>
-                kristofkreimeyer.de
-              </span>
-              <span style={{ color: currentTheme?.white }}>:~$</span>
-            </h2>
+            <Prompt username={username} currentTheme={currentTheme} />
             <span className="ml-2">{line.command}</span>
           </div>
           <p className="whitespace-pre-line leading-tight">{line.result}</p>

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Themes from "../../themes.json";
 import { theme } from "../utils/theme";
 import { instagram, github, linkedin } from "./socials";
@@ -29,23 +30,54 @@ const saveFileSystem = () => {
 
 export const processCommand = async (
   command: string,
+  intl: any,
   setOutput: React.Dispatch<
     React.SetStateAction<{ command: string; result: string }[]>
   >,
+  setLanguage: React.Dispatch<React.SetStateAction<string>>,
   setCurrentTheme: React.Dispatch<
     React.SetStateAction<(typeof Themes)[0] | null>
   >,
   setUsername: React.Dispatch<React.SetStateAction<string>>
 ) => {
   addToHistory(command);
-
   const [cmd, ...args] = command.split(" ");
 
   if (cmd === "history") {
+    setOutput((prev) =>
+      Array.isArray(prev)
+        ? [...prev, { command, result: getHistory().join("\n") }]
+        : [{ command, result: getHistory().join("\n") }]
+    );
+    return;
+  }
+
+  if (cmd === "set" && args[0] === "lang") {
+    if (!args[1] || (args[1] !== "en" && args[1] !== "de")) {
+      setOutput((prev) => [
+        ...prev,
+        {
+          command,
+          result: `${intl.formatMessage({ id: "commands.setLanguage" })}`,
+        },
+      ]);
+      return;
+    }
+
+    const newLanguage = args[1];
+    localStorage.setItem("language", newLanguage);
+    setLanguage(newLanguage);
+
     setOutput((prev) => [
       ...prev,
-      { command, result: getHistory().join("\n") },
+      {
+        command,
+        result: `${intl.formatMessage({ id: "commands.languageSetted" })} ${
+          newLanguage === "en" ? "English" : "Deutsch"
+        }.`,
+      },
     ]);
+
     return;
   }
 
@@ -54,62 +86,128 @@ export const processCommand = async (
       const theme = Themes.find(
         (t) => t.name.toLowerCase() === selectedTheme.toLowerCase()
       );
+
       if (theme) {
         setCurrentTheme(theme);
-        return `Theme set to ${theme.name}`;
+        return intl.formatMessage(
+          { id: "commands.setTheme" },
+          { theme: theme.name }
+        );
       } else {
-        return `Theme "${selectedTheme}" not found. Type "theme ls" to see all themes.`;
+        return intl.formatMessage(
+          { id: "commands.themeNotFound" },
+          { theme: selectedTheme }
+        );
       }
     })
-      .then((result) => {
-        setOutput((prev) => [...prev, { command, result }]);
-      })
-      .catch((err) => {
-        setOutput((prev) => [...prev, { command, result: err.message }]);
-      });
+      .then((result) =>
+        setOutput((prev) =>
+          Array.isArray(prev)
+            ? [...prev, { command, result }]
+            : [{ command, result }]
+        )
+      )
+      .catch((err) =>
+        setOutput((prev) =>
+          Array.isArray(prev)
+            ? [...prev, { command, result: err.message }]
+            : [{ command, result: err.message }]
+        )
+      );
+
     return;
   }
 
   if (cmd === "set" && args[0] === "name") {
     if (args.length < 2) {
-      setOutput((prev) => [
-        ...prev,
-        { command, result: "Error: Please provide a name." },
-      ]);
+      setOutput((prev) =>
+        Array.isArray(prev)
+          ? [...prev, { command, result: "Error: Please provide a name." }]
+          : [{ command, result: "Error: Please provide a name." }]
+      );
       return;
     }
     const newName = args.slice(1).join(" ");
     setUsername(newName);
     localStorage.setItem("username", newName);
-    setOutput((prev) => [
-      ...prev,
-      { command, result: `Username updated to "${newName}".` },
-    ]);
+    setOutput((prev) =>
+      Array.isArray(prev)
+        ? [...prev, { command, result: `Username updated to "${newName}".` }]
+        : [{ command, result: `Username updated to "${newName}".` }]
+    );
     return;
   }
 
   if (cmd === "instagram") {
     const result = await instagram();
-    setOutput((prev) => [...prev, { command, result }]);
+    setOutput((prev) =>
+      Array.isArray(prev)
+        ? [...prev, { command, result }]
+        : [{ command, result }]
+    );
     return;
   }
 
   if (cmd === "github") {
     const result = await github();
-    setOutput((prev) => [...prev, { command, result }]);
+    setOutput((prev) =>
+      Array.isArray(prev)
+        ? [...prev, { command, result }]
+        : [{ command, result }]
+    );
     return;
   }
 
   if (cmd === "linkedin") {
     const result = await linkedin();
-    setOutput((prev) => [...prev, { command, result }]);
+    setOutput((prev) =>
+      Array.isArray(prev)
+        ? [...prev, { command, result }]
+        : [{ command, result }]
+    );
     return;
   }
 
   let response = "";
   switch (cmd.toLowerCase()) {
     case "help":
-      response = `Available commands:\n  - help: Shows this help message.\n  - clear: Clears the terminal.\n  - about: Shows information about the app.\n  - theme: Change the terminal theme.\n  - set name [name]: Set your username.\n  - instagram: Opens the Instagram profile.\n  - github: Opens the GitHub profile.\n  - linkedin: Opens the LinkedIn profile.\n  - history: Shows command history.\n  - ls: List files and directories.\n  - cd [dir]: Change directory.\n  - cat [file]: Read file content.\n  - touch [file]: Create a new file.\n  - mkdir [dir]: Create a new directory.\n  - rm [name]: Remove a file or directory.\n  - pwd: Show current directory path.\n  - echo "text" > file: Write text to a file.`;
+      response = `${intl.formatMessage({
+        id: "commands.availableCommands",
+      })}\n  - help: ${intl.formatMessage({
+        id: "commands.help",
+      })}\n  - clear: ${intl.formatMessage({
+        id: "commands.clear",
+      })}\n  - about: ${intl.formatMessage({
+        id: "commands.about",
+      })}\n  - theme: ${intl.formatMessage({
+        id: "commands.theme",
+      })}\n  - set name [name]: ${intl.formatMessage({
+        id: "commands.setName",
+      })}\n  - instagram: ${intl.formatMessage({
+        id: "commands.instagram",
+      })}\n  - github: ${intl.formatMessage({
+        id: "commands.github",
+      })}\n  - linkedin: ${intl.formatMessage({
+        id: "commands.linkedin",
+      })}\n  - history: ${intl.formatMessage({
+        id: "commands.history",
+      })}\n  - ls: ${intl.formatMessage({
+        id: "commands.ls",
+      })}\n  - cd [dir]: ${intl.formatMessage({
+        id: "commands.cd",
+      })}\n  - cat [file]: ${intl.formatMessage({
+        id: "commands.cat",
+      })}\n  - touch [file]: ${intl.formatMessage({
+        id: "commands.touch",
+      })}\n  - mkdir [dir]: ${intl.formatMessage({
+        id: "commands.mkdir",
+      })}\n  - rm [name]: ${intl.formatMessage({
+        id: "commands.rm",
+      })}\n  - pwd: ${intl.formatMessage({
+        id: "commands.pwd",
+      })}\n  - echo \\"text\\" > file: ${intl.formatMessage({
+        id: "commands.echo",
+      })}`;
       break;
     case "about":
       response = "This is a console-like web app built with React.";
@@ -118,43 +216,58 @@ export const processCommand = async (
       setOutput([]);
       return;
     case "hello":
-      response =
-        'Welcome to the terminal! Type "help" to see available commands.';
+      response = intl.formatMessage({ id: "terminal.welcomeMessage" });
       break;
     case "ls":
       response = listFiles().join("\n");
       break;
     case "cd":
       response =
-        args.length === 0 ? "cd: missing argument" : navigate(args[0]) || "";
+        args.length === 0
+          ? intl.formatMessage({ id: "commands.cdMissing" })
+          : navigate(args[0]) || "";
       break;
     case "cat":
       response =
-        args.length === 0 ? "cat: missing argument" : readFile(args[0]);
+        args.length === 0
+          ? intl.formatMessage({ id: "commands.catMissing" })
+          : readFile(args[0]);
       break;
     case "touch":
       response =
-        args.length === 0 ? "touch: missing argument" : createFile(args[0]);
+        args.length === 0
+          ? intl.formatMessage({ id: "commands.touchMissing" })
+          : createFile(args[0]);
       break;
     case "mkdir":
       response =
         args.length === 0
-          ? "mkdir: missing argument"
+          ? intl.formatMessage({ id: "commands.mkdirMissing" })
           : createDirectory(args[0]);
       break;
     case "rm":
       response =
         args.length === 0
-          ? "rm: missing argument"
+          ? intl.formatMessage({ id: "commands.rmMissing" })
           : deleteFileOrDirectory(args[0]);
       break;
+
     case "pwd":
-      response = `/${currentPath.join("/")}`;
+      response = intl.formatMessage(
+        { id: "commands.pwd" },
+        { path: `/${currentPath.join("/")}` }
+      );
       break;
     default:
-      response = `Unknown command: ${command}`;
+      response = `${intl.formatMessage({
+        id: "commands.unknownCommand",
+      })} ${command}`;
   }
 
-  saveFileSystem(); // Speichert das Dateisystem nach jeder Änderung
-  setOutput((prev) => [...prev, { command, result: response }]);
+  saveFileSystem();
+  setOutput((prev) =>
+    Array.isArray(prev)
+      ? [...prev, { command, result: response }]
+      : [{ command, result: response }]
+  );
 };

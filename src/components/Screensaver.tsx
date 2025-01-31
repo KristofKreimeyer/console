@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { FormattedMessage } from "react-intl";
 
 interface ScreensaverProps {
   setShowScreensaver: React.Dispatch<React.SetStateAction<boolean>>;
@@ -22,7 +23,7 @@ const ScreensaverComponent: React.FC<ScreensaverProps> = ({
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black text-green-500 text-lg">
       <div className="animate-pulse">
-        [ SCREENSAVER ACTIVE - PRESS ANY KEY TO EXIT ]
+        <FormattedMessage id="screensaver.text" />
       </div>
     </div>
   );
