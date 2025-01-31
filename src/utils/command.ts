@@ -261,7 +261,7 @@ export const processCommand = async (
     default:
       response = `${intl.formatMessage({
         id: "commands.unknownCommand",
-      })} ${command}`;
+      })}`;
   }
 
   saveFileSystem();

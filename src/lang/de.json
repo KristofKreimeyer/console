@@ -3,7 +3,7 @@
   "startScreen.subheadline": "Willkommen zum Terminal",
   "startScreen.startButton": "Start",
   "terminal.welcomeMessage": "Willkommen zum Terminal! Tippe 'help' um alle Befehle sehen zu können.",
-  "commands.availableCommands": "Mögliche Befehlehelp",
+  "commands.availableCommands": "Mögliche Befehle",
   "commands.help": "Zeigt diese Hilfemeldung an.",
   "commands.clear": "Leert das Terminal.",
   "commands.about": "Zeigt Informationen über die App an.",

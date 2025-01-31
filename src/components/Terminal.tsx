@@ -49,6 +49,11 @@ const Terminal: React.FC = () => {
   useSystemMessages(setOutput);
   useScreensaver(setShowScreensaver);
 
+  const handleFocus = () => {
+    console.log("handleFocus");
+    inputRef.current?.focus();
+  };
+
   if (showScreensaver) {
     return <ScreensaverComponent setShowScreensaver={setShowScreensaver} />;
   }
@@ -82,6 +87,7 @@ const Terminal: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
+      onClick={handleFocus}
     >
       {/* Boot-Sequenz ohne Prompt */}
       {isBooting ? (
