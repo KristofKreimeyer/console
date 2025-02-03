@@ -50,7 +50,6 @@ const Terminal: React.FC = () => {
   useScreensaver(setShowScreensaver);
 
   const handleFocus = () => {
-    console.log("handleFocus");
     inputRef.current?.focus();
   };
 

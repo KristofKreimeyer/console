@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import Themes from "../../themes.json";
+import { IntlShape } from "react-intl";
 export interface OutputEntry {
   command: string;
   result: string;
@@ -47,5 +47,5 @@ export interface InputProps {
   onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   setLanguage: React.Dispatch<React.SetStateAction<string>>;
-  intl: any;
+  intl: IntlShape;
 }

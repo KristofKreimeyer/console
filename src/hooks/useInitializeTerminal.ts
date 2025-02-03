@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { processCommand } from "../utils/command";
+import { checkAndSetGreeting } from "../utils/greetings";
 import Themes from "../../themes.json";
 import { IntlShape } from "react-intl";
 
@@ -19,14 +19,7 @@ export const useInitializeTerminal = (
 
   useEffect(() => {
     if (!hasInitialized.current) {
-      processCommand(
-        "hello",
-        intl,
-        setOutput,
-        setLanguage,
-        setCurrentTheme,
-        setUsername
-      );
+      checkAndSetGreeting(setOutput, intl);
       hasInitialized.current = true;
     }
 
@@ -36,5 +29,5 @@ export const useInitializeTerminal = (
     if (storedUsername) {
       setUsername(storedUsername || "guest");
     }
-  }, [setOutput, setCurrentTheme, setLanguage, setUsername, inputRef, intl]); // intl in den Dependencies
+  }, [setOutput, setCurrentTheme, setLanguage, setUsername, inputRef, intl]);
 };

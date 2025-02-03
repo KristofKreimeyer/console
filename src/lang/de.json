@@ -33,5 +33,7 @@
   "commands.rmMissing": "rm: fehlendes Argument",
   "commands.currentDir": "Aktuelles Verzeichnis: {path}",
   "screensaver.text": "BILDSCHIRMSCHONER AKTIV - ZUM BEENDEN EINE BELIEBIGE TASTE DRÜCKEN",
-  "commands.email": "Öffnen des E-Mail-Clients für {email}"
+  "commands.email": "Öffnen des E-Mail-Clients für {email}",
+  "commands.welcomeBack": "Willkommen zurück! Wie kann ich Ihnen heute helfen?",
+  "commands.welcomeStranger": "Hallo, Fremder! Du kannst deinen Namen mit 'set name [dein Name]' setzen und alle Befehle mit 'help' anzeigen."
 }

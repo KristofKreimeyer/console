@@ -33,5 +33,7 @@
   "commands.rmMissing": "rm: missing argument",
   "commands.currentDir": "Current directory: {path}",
   "screensaver.text": "SCREENSAVER ACTIVE - PRESS ANY KEY TO EXIT",
-  "commands.email": "Opening email client for {email}"
+  "commands.email": "Opening email client for {email}",
+  "commands.welcomeBack": "Welcome back! How can I assist you today?",
+  "commands.welcomeStranger": "Hello, stranger! You can set your name with 'set name [your name]' and see available commands by typing 'help'."
 }

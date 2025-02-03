@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import Themes from "../../themes.json";
 import { theme } from "../utils/theme";
 import { instagram, github, linkedin } from "./socials";
@@ -15,6 +14,8 @@ import {
 import { getHistory, addToHistory } from "./history";
 import React from "react";
 import config from "../../config.json";
+import { checkAndSetGreeting } from "./greetings";
+import { IntlShape } from "react-intl";
 
 // Persist FileSystem in localStorage
 const saveFileSystem = () => {
@@ -31,7 +32,7 @@ const saveFileSystem = () => {
 
 export const processCommand = async (
   command: string,
-  intl: any,
+  intl: IntlShape,
   setOutput: React.Dispatch<
     React.SetStateAction<{ command: string; result: string }[]>
   >,
@@ -138,6 +139,9 @@ export const processCommand = async (
     );
     return;
   }
+
+  // Begrüßung für wiederkehrende Nutzer auslagern
+  checkAndSetGreeting(setOutput, intl);
 
   if (cmd === "email") {
     const emailAddress = config.email;

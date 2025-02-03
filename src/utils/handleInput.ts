@@ -3,6 +3,7 @@ import { OutputEntry } from "../types/types";
 import { processCommand } from "./command";
 import { handleTabCompletion } from "./tabCompletion";
 import Themes from "../../themes.json";
+import { IntlShape } from "react-intl";
 
 export const handleInputSubmit = (
   e: React.KeyboardEvent<HTMLInputElement>,
@@ -14,7 +15,7 @@ export const handleInputSubmit = (
   >,
   setUsername: React.Dispatch<React.SetStateAction<string>>,
   setLanguage: React.Dispatch<React.SetStateAction<string>>,
-  intl: any
+  intl: IntlShape
 ) => {
   if (e.key === "Enter") {
     console.log("typeof setLanguage:", typeof setLanguage);
