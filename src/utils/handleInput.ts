@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { OutputEntry } from "../types/types";
 import { processCommand } from "./command";
 import { handleTabCompletion } from "./tabCompletion";

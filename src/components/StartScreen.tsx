@@ -34,10 +34,10 @@ const StartScreen: React.FC = () => {
               boxShadow: `0px 0px 10px 2px ${theme.green}`,
             }}
           >
-            <h1 className="text-3xl">
+            <h1 className="text-xl md:text-2xl lg:text-3xl">
               <FormattedMessage id="startScreen.headline" />
             </h1>
-            <p className="my-2 text-lg">
+            <p className="text-sm md:text-base lg:text-lg my-2">
               <FormattedMessage id="startScreen.subheadline" />
             </p>
             <button

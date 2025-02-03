@@ -37,7 +37,7 @@ const Input: React.FC<InputProps> = ({
         onKeyDown(e);
       }}
       ref={inputRef}
-      className="border-none outline-none text-base w-full ml-3"
+      className="flex-1 border-none outline-none text-sm md:text-base bg-transparent lg:ml-3"
       style={{
         backgroundColor: currentTheme?.background,
         color: currentTheme?.foreground,

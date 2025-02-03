@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Themes from "../../themes.json";
 import Prompt from "./Prompt";
@@ -44,10 +44,14 @@ const Terminal: React.FC = () => {
     inputRef,
     intl
   );
-
   useBootSequence();
   useSystemMessages(setOutput);
   useScreensaver(setShowScreensaver);
+
+  useEffect(() => {
+    const terminal = document.getElementById("terminal");
+    terminal?.scrollTo({ top: terminal.scrollHeight, behavior: "smooth" });
+  }, [output]);
 
   const handleFocus = () => {
     inputRef.current?.focus();
@@ -78,7 +82,8 @@ const Terminal: React.FC = () => {
 
   return (
     <motion.div
-      className="p-5 h-screen overflow-y-auto relative"
+      className="p-5 h-screen overflow-y-auto relative flex flex-col"
+      id="terminal"
       style={{
         backgroundColor: currentTheme?.background,
         color: currentTheme?.foreground,
@@ -104,7 +109,7 @@ const Terminal: React.FC = () => {
             username={username}
             currentTheme={currentTheme}
           />
-          <div className="flex items-center w-fulljustify-center">
+          <div className="flex w-full flex-col">
             <Prompt username={username} currentTheme={currentTheme} />
             <Input
               input={input}
@@ -123,7 +128,7 @@ const Terminal: React.FC = () => {
         </>
       )}
       {/* Scanline-Effekt */}
-      <div className="absolute inset-0 pointer-events-none scanline"></div>
+      <div className="absolute inset-0 pointer-events-none scanline hidden lg:block"></div>
       <div className="hidden">{language}</div>
     </motion.div>
   );
