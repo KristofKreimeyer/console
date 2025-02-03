@@ -58,7 +58,7 @@ export const processCommand = async (
     const projectList = projects
       .map(
         (project) =>
-          `${project.title}: ${project.description} (${project.link})`
+          `\n ${project.title}: \n ${project.description} \n (${project.link})`
       )
       .join("\n");
 
