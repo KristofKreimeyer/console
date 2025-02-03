@@ -29,7 +29,7 @@ const ScreensaverComponent: React.FC<ScreensaverProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 flex items-center justify-center text-lg`}
+      className={`fixed inset-0 flex items-center justify-center text-2xl px-6 lg:px-0 text-center`}
       style={{
         backgroundColor: theme.black,
         color: theme.green,

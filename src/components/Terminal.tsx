@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import Themes from "../../themes.json";
 import Prompt from "./Prompt";
@@ -47,11 +47,6 @@ const Terminal: React.FC = () => {
   useBootSequence();
   useSystemMessages(setOutput);
   useScreensaver(setShowScreensaver);
-
-  useEffect(() => {
-    const terminal = document.getElementById("terminal");
-    terminal?.scrollTo({ top: terminal.scrollHeight, behavior: "smooth" });
-  }, [output]);
 
   const handleFocus = () => {
     inputRef.current?.focus();
@@ -109,7 +104,7 @@ const Terminal: React.FC = () => {
             username={username}
             currentTheme={currentTheme}
           />
-          <div className="flex w-full flex-col">
+          <div className="flex w-full flex-col lg:flex-row">
             <Prompt username={username} currentTheme={currentTheme} />
             <Input
               input={input}
