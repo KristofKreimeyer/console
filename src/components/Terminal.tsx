@@ -28,7 +28,9 @@ const Terminal: React.FC = () => {
   const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
     getDefaultTheme()
   );
-  const [username, setUsername] = useState("guest");
+  const [username, setUsername] = useState(
+    localStorage.getItem("username") || "guest"
+  );
   const [showScreensaver, setShowScreensaver] = useState(false);
   const intl = useIntl();
   const [language, setLanguage] = useState<string>(
