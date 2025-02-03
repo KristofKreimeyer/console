@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Portfolio Website",
+    "description": "A personal portfolio website built using React, showcasing my skills and projects.",
+    "link": "https://kristof-kreimeyer.de"
+  },
+  {
+    "title": "Task Manager App",
+    "description": "A full-stack task management application with a Node.js backend and React frontend.",
+    "link": "https://github.com/kristofkreimeyer/task-manager"
+  },
+  {
+    "title": "Weather Dashboard",
+    "description": "A weather dashboard that fetches real-time weather data using OpenWeatherMap API.",
+    "link": "https://github.com/kristofkreimeyer/weather-dashboard"
+  }
+]

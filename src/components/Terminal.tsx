@@ -13,6 +13,7 @@ import { useSystemMessages } from "../hooks/useSystemMessages";
 import { useScreensaver } from "../hooks/useScreensaver";
 import ScreensaverComponent from "./Screensaver";
 import { useIntl } from "react-intl";
+import { useProjects } from "../hooks/useProjects";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -24,6 +25,7 @@ const Terminal: React.FC = () => {
   const [isBooting, bootOutput] = useBootSequence();
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const history = getHistory();
+  const { data } = useProjects();
 
   const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
     getDefaultTheme()
@@ -120,6 +122,7 @@ const Terminal: React.FC = () => {
               onKeyDown={handleKeyDown}
               setLanguage={setLanguage}
               intl={intl}
+              projects={data}
             />
           </div>
         </>

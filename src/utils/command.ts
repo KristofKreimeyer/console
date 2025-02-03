@@ -40,10 +40,39 @@ export const processCommand = async (
   setCurrentTheme: React.Dispatch<
     React.SetStateAction<(typeof Themes)[0] | null>
   >,
-  setUsername: React.Dispatch<React.SetStateAction<string>>
+  setUsername: React.Dispatch<React.SetStateAction<string>>,
+  projects: { title: string; description: string; link: string }[]
 ) => {
   addToHistory(command);
   const [cmd, ...args] = command.split(" ");
+
+  if (cmd === "projects") {
+    if (projects.length === 0) {
+      setOutput((prev) => [
+        ...prev,
+        { command, result: intl.formatMessage({ id: "commands.noProjects" }) },
+      ]);
+      return;
+    }
+
+    const projectList = projects
+      .map(
+        (project) =>
+          `${project.title}: ${project.description} (${project.link})`
+      )
+      .join("\n");
+
+    setOutput((prev) => [
+      ...prev,
+      {
+        command,
+        result: `${intl.formatMessage({
+          id: "commands.projects",
+        })}\n${projectList}`,
+      },
+    ]);
+    return;
+  }
 
   if (cmd === "history") {
     setOutput((prev) =>

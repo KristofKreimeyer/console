@@ -14,17 +14,18 @@ export const handleInputSubmit = (
   >,
   setUsername: React.Dispatch<React.SetStateAction<string>>,
   setLanguage: React.Dispatch<React.SetStateAction<string>>,
-  intl: IntlShape
+  intl: IntlShape,
+  projects: { title: string; description: string; link: string }[]
 ) => {
   if (e.key === "Enter") {
-    console.log("typeof setLanguage:", typeof setLanguage);
     processCommand(
       input,
       intl,
       setOutput,
       setLanguage,
       setCurrentTheme,
-      setUsername
+      setUsername,
+      projects // Übergabe der Projekte
     );
     setInput("");
   } else if (e.key === "Tab") {

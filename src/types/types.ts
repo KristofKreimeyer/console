@@ -48,4 +48,5 @@ export interface InputProps {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   setLanguage: React.Dispatch<React.SetStateAction<string>>;
   intl: IntlShape;
+  projects: { title: string; description: string; link: string }[];
 }

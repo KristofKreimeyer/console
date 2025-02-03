@@ -14,6 +14,7 @@ const Input: React.FC<InputProps> = ({
   onChange,
   onKeyDown,
   intl,
+  projects, // Projekte als neuen Prop hinzufügen
 }) => {
   return (
     <input
@@ -32,7 +33,8 @@ const Input: React.FC<InputProps> = ({
           setCurrentTheme,
           setUsername,
           setLanguage,
-          intl
+          intl,
+          projects // Übergib die Projekte an handleInputSubmit
         );
         onKeyDown(e);
       }}
