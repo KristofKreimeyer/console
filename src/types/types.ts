@@ -49,4 +49,5 @@ export interface InputProps {
   setLanguage: React.Dispatch<React.SetStateAction<string>>;
   intl: IntlShape;
   projects: { title: string; description: string; link: string }[];
+  blogEntries: { title: string; date: string; content: string; link: string }[];
 }

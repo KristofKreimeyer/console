@@ -37,5 +37,7 @@
   "commands.welcomeBack": "Welcome back! How can I assist you today?",
   "commands.welcomeStranger": "Hello, stranger! You can set your name with 'set name [your name]' and see available commands by typing 'help'.",
   "commands.projects": "Opens the projects page.",
-  "commands.noProjects": "No projects available."
+  "commands.noProjects": "No projects available.",
+  "commands.blog": "Opens the blog page.",
+  "commands.noBlogEntries": "No blog entries available."
 }

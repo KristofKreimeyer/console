@@ -41,10 +41,42 @@ export const processCommand = async (
     React.SetStateAction<(typeof Themes)[0] | null>
   >,
   setUsername: React.Dispatch<React.SetStateAction<string>>,
-  projects: { title: string; description: string; link: string }[]
+  projects: { title: string; description: string; link: string }[],
+  blogEntries: { title: string; date: string; content: string; link: string }[]
 ) => {
   addToHistory(command);
   const [cmd, ...args] = command.split(" ");
+
+  if (cmd === "blog") {
+    if (blogEntries.length === 0) {
+      setOutput((prev) => [
+        ...prev,
+        {
+          command,
+          result: intl.formatMessage({ id: "commands.noBlogEntries" }),
+        },
+      ]);
+      return;
+    }
+
+    const blogList = blogEntries
+      .map(
+        (entry) =>
+          `\n ${entry.title} (${entry.date}): \n ${entry.content} \n (${entry.link})`
+      )
+      .join("\n");
+
+    setOutput((prev) => [
+      ...prev,
+      {
+        command,
+        result: `${intl.formatMessage({
+          id: "commands.blogEntries",
+        })}\n${blogList}`,
+      },
+    ]);
+    return;
+  }
 
   if (cmd === "projects") {
     if (projects.length === 0) {

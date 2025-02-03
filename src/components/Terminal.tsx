@@ -14,6 +14,7 @@ import { useScreensaver } from "../hooks/useScreensaver";
 import ScreensaverComponent from "./Screensaver";
 import { useIntl } from "react-intl";
 import { useProjects } from "../hooks/useProjects";
+import { useBlogEntries } from "../hooks/useBlogEntries";
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>(
@@ -26,6 +27,7 @@ const Terminal: React.FC = () => {
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const history = getHistory();
   const { data } = useProjects();
+  const { data: blogEntries } = useBlogEntries();
 
   const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
     getDefaultTheme()
@@ -123,6 +125,7 @@ const Terminal: React.FC = () => {
               setLanguage={setLanguage}
               intl={intl}
               projects={data}
+              blogEntries={blogEntries}
             />
           </div>
         </>

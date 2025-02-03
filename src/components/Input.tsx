@@ -15,6 +15,7 @@ const Input: React.FC<InputProps> = ({
   onKeyDown,
   intl,
   projects, // Projekte als neuen Prop hinzufügen
+  blogEntries,
 }) => {
   return (
     <input
@@ -34,7 +35,8 @@ const Input: React.FC<InputProps> = ({
           setUsername,
           setLanguage,
           intl,
-          projects // Übergib die Projekte an handleInputSubmit
+          projects, // Übergib die Projekte an handleInputSubmit
+          blogEntries
         );
         onKeyDown(e);
       }}
