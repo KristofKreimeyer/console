@@ -55,7 +55,7 @@ export const processCommand = async (
   }
 
   if (awaitingPassword) {
-    if (command === 'secret123') {
+    if (command === config.password) {
       awaitingPassword = false;
       try {
         setIsProcessing(true);
