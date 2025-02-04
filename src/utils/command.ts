@@ -16,6 +16,7 @@ import React from 'react';
 import config from '../../config.json';
 import { checkAndSetGreeting } from './greetings';
 import { IntlShape } from 'react-intl';
+import { fetchWeather } from '../hooks/useWeather';
 
 // Persist FileSystem in localStorage
 const saveFileSystem = () => {
@@ -45,6 +46,13 @@ export const processCommand = async (
 ) => {
   addToHistory(command);
   const [cmd, ...args] = command.split(' ');
+
+  if (command.startsWith('weather')) {
+    const city = command.split(' ')[1] || 'Holzwickede';
+    const weatherResult = await fetchWeather(city, intl);
+    setOutput(prev => [...prev, { command, result: weatherResult }]);
+    return;
+  }
 
   if (awaitingPassword) {
     if (command === 'secret123') {

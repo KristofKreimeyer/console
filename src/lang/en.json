@@ -41,5 +41,8 @@
   "commands.blog": "Opens the blog page.",
   "commands.noBlogEntries": "No blog entries available.",
   "commands.fileNotFound": "File not found.",
-  "commands.enterPassword": "Enter the password."
+  "commands.enterPassword": "Enter the password.",
+  "commands.weatherFetchError": "Error fetching weather data.",
+  "commands.weatherSuccess": "Weather data fetched successfully.",
+  "commands.weatherError": "Error fetching weather data."
 }
