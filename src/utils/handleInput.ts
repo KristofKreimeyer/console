@@ -16,7 +16,8 @@ export const handleInputSubmit = (
   setLanguage: React.Dispatch<React.SetStateAction<string>>,
   intl: IntlShape,
   projects: { title: string; description: string; link: string }[],
-  blogEntries: { title: string; date: string; content: string; link: string }[]
+  blogEntries: { title: string; date: string; content: string; link: string }[],
+  setIsProcessing: React.Dispatch<React.SetStateAction<boolean>>
 ) => {
   if (e.key === "Enter") {
     processCommand(
@@ -27,7 +28,8 @@ export const handleInputSubmit = (
       setCurrentTheme,
       setUsername,
       projects, // Übergabe der Projekte
-      blogEntries
+      blogEntries,
+      setIsProcessing
     );
     setInput("");
   } else if (e.key === "Tab") {

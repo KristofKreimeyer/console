@@ -16,6 +16,7 @@ const Input: React.FC<InputProps> = ({
   intl,
   projects, // Projekte als neuen Prop hinzufügen
   blogEntries,
+  setIsProcessing,
 }) => {
   return (
     <input
@@ -36,7 +37,8 @@ const Input: React.FC<InputProps> = ({
           setLanguage,
           intl,
           projects, // Übergib die Projekte an handleInputSubmit
-          blogEntries
+          blogEntries,
+          setIsProcessing
         );
         onKeyDown(e);
       }}

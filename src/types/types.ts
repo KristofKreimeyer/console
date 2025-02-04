@@ -50,4 +50,5 @@ export interface InputProps {
   intl: IntlShape;
   projects: { title: string; description: string; link: string }[];
   blogEntries: { title: string; date: string; content: string; link: string }[];
+  setIsProcessing: React.Dispatch<React.SetStateAction<boolean>>;
 }

@@ -39,5 +39,7 @@
   "commands.projects": "Opens the projects page.",
   "commands.noProjects": "No projects available.",
   "commands.blog": "Opens the blog page.",
-  "commands.noBlogEntries": "No blog entries available."
+  "commands.noBlogEntries": "No blog entries available.",
+  "commands.fileNotFound": "File not found.",
+  "commands.enterPassword": "Enter the password."
 }

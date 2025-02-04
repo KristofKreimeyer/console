@@ -7,5 +7,6 @@
   },
   "themeDark": "gruvboxdark",
   "themeLight": "gruvbox",
-  "email": "kontakt@kristof-kreimeyer.de"
+  "email": "kontakt@kristof-kreimeyer.de",
+  "password": "secret123"
 }

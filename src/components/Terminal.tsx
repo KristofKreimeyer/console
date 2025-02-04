@@ -40,6 +40,7 @@ const Terminal: React.FC = () => {
   const [language, setLanguage] = useState<string>(
     localStorage.getItem("language") || navigator.language.split("-")[0] || "en"
   );
+  const [isProcessing, setIsProcessing] = useState(false); // hinzugefügt
 
   useThemeListener(setCurrentTheme);
   useInitializeTerminal(
@@ -126,13 +127,16 @@ const Terminal: React.FC = () => {
               intl={intl}
               projects={data}
               blogEntries={blogEntries}
+              setIsProcessing={setIsProcessing}
             />
           </div>
         </>
       )}
       {/* Scanline-Effekt */}
       <div className="absolute inset-0 pointer-events-none scanline hidden lg:block"></div>
-      <div className="hidden">{language}</div>
+      <div className="hidden">
+        {language} {isProcessing}
+      </div>
     </motion.div>
   );
 };
