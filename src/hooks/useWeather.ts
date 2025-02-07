@@ -9,8 +9,14 @@ export const fetchWeather = async (city: string, intl: IntlShape) => {
 
     const data = await response.json();
     return intl.formatMessage(
-      { id: 'commands.weatherSuccess' },
-      { city: data.name, temp: data.main.temp, condition: data.weather[0].description }
+      { id: 'commands.weatherResult' },
+      {
+        city: data.name,
+        temp: data.main.temp,
+        weather: data.weather[0].description,
+        humidity: data.main.humidity,
+        wind: data.wind.speed,
+      }
     );
   } catch (error) {
     return `${intl.formatMessage({ id: 'commands.weatherError' })}: ${(error as Error).message}`;

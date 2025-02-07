@@ -42,7 +42,6 @@
   "commands.noBlogEntries": "No blog entries available.",
   "commands.fileNotFound": "File not found.",
   "commands.enterPassword": "Enter the password.",
-  "commands.weatherFetchError": "Error fetching weather data.",
-  "commands.weatherSuccess": "Weather data fetched successfully.",
-  "commands.weatherError": "Error fetching weather data."
+  "commands.weatherResult": "Weather in {city}: {temp}°C, {weather}, Humidity: {humidity}%, Wind: {wind} m/s",
+  "commands.weatherError": "Could not fetch weather data. Please try again."
 }

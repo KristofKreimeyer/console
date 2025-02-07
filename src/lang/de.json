@@ -42,7 +42,6 @@
   "commands.noBlogEntries": "Keine Blogeinträge verfügbar.",
   "commands.fileNotFound": "Datei nicht gefunden.",
   "commands.enterPassword": "Gib das Passwort ein.",
-  "commands.weatherFetchError": "Fehler beim Abrufen der Wetterdaten.",
-  "commands.weatherSuccess": "Wetterdaten erfolgreich abgerufen.",
-  "commands.weatherError": "Fehler beim Abrufen der Wetterdaten."
+  "commands.weatherResult": "Wetter in {city}: {temp}°C, {weather}, Luftfeuchtigkeit: {humidity}%, Wind: {wind} m/s",
+  "commands.weatherError": "Konnte Wetterdaten nicht abrufen. Bitte versuche es erneut."
 }

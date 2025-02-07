@@ -1,27 +1,25 @@
-import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
-import Themes from "../../themes.json";
-import Prompt from "./Prompt";
-import Output from "./Output";
-import Input from "./Input";
-import { getDefaultTheme } from "../utils/getDefaultTheme";
-import { useThemeListener } from "../hooks/useThemeListener";
-import { useInitializeTerminal } from "../hooks/useInitializeTerminal";
-import { useBootSequence } from "../hooks/useBootSequence";
-import { getHistory } from "../utils/history";
-import { useSystemMessages } from "../hooks/useSystemMessages";
-import { useScreensaver } from "../hooks/useScreensaver";
-import ScreensaverComponent from "./Screensaver";
-import { useIntl } from "react-intl";
-import { useProjects } from "../hooks/useProjects";
-import { useBlogEntries } from "../hooks/useBlogEntries";
+import React, { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
+import Themes from '../../themes.json';
+import Prompt from './Prompt';
+import Output from './Output';
+import Input from './Input';
+import { getDefaultTheme } from '../utils/getDefaultTheme';
+import { useThemeListener } from '../hooks/useThemeListener';
+import { useInitializeTerminal } from '../hooks/useInitializeTerminal';
+import { useBootSequence } from '../hooks/useBootSequence';
+import { getHistory } from '../utils/history';
+import { useSystemMessages } from '../hooks/useSystemMessages';
+import { useScreensaver } from '../hooks/useScreensaver';
+import ScreensaverComponent from './Screensaver';
+import { useIntl } from 'react-intl';
+import { useProjects } from '../hooks/useProjects';
+import { useBlogEntries } from '../hooks/useBlogEntries';
 
 const Terminal: React.FC = () => {
-  const [output, setOutput] = useState<{ command: string; result: string }[]>(
-    []
-  );
+  const [output, setOutput] = useState<{ command: string; result: string }[]>([]);
 
-  const [input, setInput] = useState<string>("");
+  const [input, setInput] = useState<string>('');
   const inputRef = useRef<HTMLInputElement>(null);
   const [isBooting, bootOutput] = useBootSequence();
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
@@ -29,28 +27,17 @@ const Terminal: React.FC = () => {
   const { data } = useProjects();
   const { data: blogEntries } = useBlogEntries();
 
-  const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(
-    getDefaultTheme()
-  );
-  const [username, setUsername] = useState(
-    localStorage.getItem("username") || "guest"
-  );
+  const [currentTheme, setCurrentTheme] = useState<(typeof Themes)[0] | null>(getDefaultTheme());
+  const [username, setUsername] = useState(localStorage.getItem('username') || 'guest');
   const [showScreensaver, setShowScreensaver] = useState(false);
   const intl = useIntl();
   const [language, setLanguage] = useState<string>(
-    localStorage.getItem("language") || navigator.language.split("-")[0] || "en"
+    localStorage.getItem('language') || navigator.language.split('-')[0] || 'en'
   );
   const [isProcessing, setIsProcessing] = useState(false); // hinzugefügt
 
   useThemeListener(setCurrentTheme);
-  useInitializeTerminal(
-    setOutput,
-    setCurrentTheme,
-    setUsername,
-    setLanguage,
-    inputRef,
-    intl
-  );
+  useInitializeTerminal(setOutput, setCurrentTheme, setUsername, setLanguage, inputRef, intl);
   useBootSequence();
   useSystemMessages(setOutput);
   useScreensaver(setShowScreensaver);
@@ -64,20 +51,17 @@ const Terminal: React.FC = () => {
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "ArrowUp") {
+    if (e.key === 'ArrowUp') {
       if (history.length > 0) {
-        const newIndex =
-          historyIndex === null
-            ? history.length - 1
-            : Math.max(0, historyIndex - 1);
+        const newIndex = historyIndex === null ? history.length - 1 : Math.max(0, historyIndex - 1);
         setHistoryIndex(newIndex);
         setInput(history[newIndex]);
       }
-    } else if (e.key === "ArrowDown") {
+    } else if (e.key === 'ArrowDown') {
       if (history.length > 0 && historyIndex !== null) {
         const newIndex = Math.min(history.length, historyIndex + 1);
         setHistoryIndex(newIndex);
-        setInput(history[newIndex] || "");
+        setInput(history[newIndex] || '');
       }
     }
   };
@@ -106,11 +90,7 @@ const Terminal: React.FC = () => {
         </div>
       ) : (
         <>
-          <Output
-            output={output}
-            username={username}
-            currentTheme={currentTheme}
-          />
+          <Output output={output} username={username} currentTheme={currentTheme} />
           <div className="flex w-full flex-col lg:flex-row">
             <Prompt username={username} currentTheme={currentTheme} />
             <Input
@@ -121,7 +101,7 @@ const Terminal: React.FC = () => {
               setUsername={setUsername}
               currentTheme={currentTheme}
               inputRef={inputRef}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               setLanguage={setLanguage}
               intl={intl}
