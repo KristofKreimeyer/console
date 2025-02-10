@@ -4,6 +4,7 @@
 
 body {
   font-family: 'Press Start 2P', monospace;
+  @apply overflow-hidden;
 }
 
 ::placeholder {
@@ -23,15 +24,33 @@ body {
     rgba(255, 255, 255, 0.08) 100%
   );
   mix-blend-mode: overlay;
-  height: 100%;
-  width: 100%;
-  position: absolute;
+  height: 100vh; /* Stellt sicher, dass die Höhe genau dem Bildschirm entspricht */
+  width: 100vw; /* Setzt die Breite auf die gesamte Viewport-Breite */
+  position: fixed; /* Fixiert die Position, um Overflow zu vermeiden */
   top: 0;
   left: 0;
   opacity: 0.2;
   animation: scanline 2.5s linear infinite;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.example::-webkit-scrollbar {
-  display: none;
+/* Falls nötig: Skaliert das Element leicht, um Subpixel-Overflow zu vermeiden */
+.scanline::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.01);
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+/* Speziell für Firefox */
+html {
+  scrollbar-width: none;
 }
