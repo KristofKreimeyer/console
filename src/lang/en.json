@@ -43,5 +43,12 @@
   "commands.fileNotFound": "File not found.",
   "commands.enterPassword": "Enter the password.",
   "commands.weatherResult": "Weather in {city}: {temp}°C, {weather}, Humidity: {humidity}%, Wind: {wind} m/s",
-  "commands.weatherError": "Could not fetch weather data. Please try again."
+  "commands.weatherError": "Could not fetch weather data. Please try again.",
+  "commands.fuelUsage": "Usage: fuel [latitude] [longitude] [fuel type] (optional: dist to sort by distance)",
+  "commands.geolocationNotSupported": "Geolocation is not supported by your browser.",
+  "commands.geolocationError": "Could not retrieve location.",
+  "commands.loadingFuelData": "Loading fuel prices...",
+  "commands.noFuelStations": "No fuel stations found nearby.",
+  "commands.fuelResults": "Fuel stations and prices:",
+  "commands.fuelError": "Error fetching fuel prices."
 }

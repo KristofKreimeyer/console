@@ -1,6 +1,6 @@
-import React from "react";
-import { handleInputSubmit } from "../utils/handleInput";
-import { InputProps } from "../types/types";
+import React from 'react';
+import { handleInputSubmit } from '../utils/handleInput';
+import { InputProps } from '../types/types';
 
 const Input: React.FC<InputProps> = ({
   input,
@@ -17,12 +17,16 @@ const Input: React.FC<InputProps> = ({
   projects, // Projekte als neuen Prop hinzufügen
   blogEntries,
   setIsProcessing,
+  fuelData,
+  fuelLoading,
+  fuelError,
+  fuelErrorMessage,
 }) => {
   return (
     <input
       type="text"
       value={input}
-      onChange={(e) => {
+      onChange={e => {
         setInput(e.target.value);
         onChange(e);
       }}
@@ -38,7 +42,11 @@ const Input: React.FC<InputProps> = ({
           intl,
           projects, // Übergib die Projekte an handleInputSubmit
           blogEntries,
-          setIsProcessing
+          setIsProcessing,
+          fuelData,
+          fuelLoading,
+          fuelError,
+          fuelErrorMessage
         );
         onKeyDown(e);
       }}

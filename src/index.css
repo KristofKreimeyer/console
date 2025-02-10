@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  font-family: "Press Start 2P", monospace;
+  font-family: 'Press Start 2P', monospace;
 }
 
 ::placeholder {
@@ -30,4 +30,8 @@ body {
   left: 0;
   opacity: 0.2;
   animation: scanline 2.5s linear infinite;
+}
+
+.example::-webkit-scrollbar {
+  display: none;
 }

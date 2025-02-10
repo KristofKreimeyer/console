@@ -15,6 +15,7 @@ import ScreensaverComponent from './Screensaver';
 import { useIntl } from 'react-intl';
 import { useProjects } from '../hooks/useProjects';
 import { useBlogEntries } from '../hooks/useBlogEntries';
+import { useFuel } from '../hooks/useFuel';
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>([]);
@@ -34,7 +35,14 @@ const Terminal: React.FC = () => {
   const [language, setLanguage] = useState<string>(
     localStorage.getItem('language') || navigator.language.split('-')[0] || 'en'
   );
-  const [isProcessing, setIsProcessing] = useState(false); // hinzugefügt
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const {
+    data: fuelData,
+    isLoading: fuelLoading,
+    isError: fuelError,
+    error: fuelErrorMessage,
+  } = useFuel('diesel');
 
   useThemeListener(setCurrentTheme);
   useInitializeTerminal(setOutput, setCurrentTheme, setUsername, setLanguage, inputRef, intl);
@@ -108,6 +116,10 @@ const Terminal: React.FC = () => {
               projects={data}
               blogEntries={blogEntries}
               setIsProcessing={setIsProcessing}
+              fuelData={fuelData}
+              fuelLoading={fuelLoading}
+              fuelError={fuelError}
+              fuelErrorMessage={fuelErrorMessage ? fuelErrorMessage.toString() : null}
             />
           </div>
         </>

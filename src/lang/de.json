@@ -43,5 +43,12 @@
   "commands.fileNotFound": "Datei nicht gefunden.",
   "commands.enterPassword": "Gib das Passwort ein.",
   "commands.weatherResult": "Wetter in {city}: {temp}°C, {weather}, Luftfeuchtigkeit: {humidity}%, Wind: {wind} m/s",
-  "commands.weatherError": "Konnte Wetterdaten nicht abrufen. Bitte versuche es erneut."
+  "commands.weatherError": "Konnte Wetterdaten nicht abrufen. Bitte versuche es erneut.",
+  "commands.fuelUsage": "Verwendung: fuel [Breitengrad] [Längengrad] [Kraftstofftyp] (optional: dist für Entfernungssortierung)",
+  "commands.geolocationNotSupported": "Geolocation wird von deinem Browser nicht unterstützt.",
+  "commands.geolocationError": "Standort konnte nicht ermittelt werden.",
+  "commands.loadingFuelData": "Lade Kraftstoffpreise...",
+  "commands.noFuelStations": "Keine Tankstellen in der Nähe gefunden.",
+  "commands.fuelResults": "Tankstellen und Preise:",
+  "commands.fuelError": "Fehler beim Abrufen der Tankstellenpreise."
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import Themes from '../../themes.json';
 import { theme } from '../utils/theme';
 import { instagram, github, linkedin } from './socials';
@@ -17,6 +18,7 @@ import config from '../../config.json';
 import { checkAndSetGreeting } from './greetings';
 import { IntlShape } from 'react-intl';
 import { fetchWeather } from '../hooks/useWeather';
+import { FuelStation } from '../hooks/useFuel';
 
 // Persist FileSystem in localStorage
 const saveFileSystem = () => {
@@ -42,7 +44,11 @@ export const processCommand = async (
   setUsername: React.Dispatch<React.SetStateAction<string>>,
   projects: { title: string; description: string; link: string }[],
   blogEntries: { title: string; date: string; content: string; link: string }[],
-  setIsProcessing: React.Dispatch<React.SetStateAction<boolean>>
+  setIsProcessing: React.Dispatch<React.SetStateAction<boolean>>,
+  fuelData: any, // ✅ Neue Props für Treibstoff-API
+  fuelLoading: boolean,
+  fuelError: boolean,
+  fuelErrorMessage: string | null
 ) => {
   addToHistory(command);
   const [cmd, ...args] = command.split(' ');
@@ -51,6 +57,64 @@ export const processCommand = async (
     const city = command.split(' ')[1] || 'Holzwickede';
     const weatherResult = await fetchWeather(city, intl);
     setOutput(prev => [...prev, { command, result: weatherResult }]);
+    return;
+  }
+
+  if (cmd === 'fuel') {
+    if (fuelLoading) {
+      setOutput(prev => [
+        ...prev,
+        {
+          command,
+          result: intl.formatMessage({ id: 'commands.loadingFuelData' }),
+        },
+      ]);
+      return;
+    }
+
+    if (fuelError || fuelErrorMessage) {
+      setOutput(prev => [
+        ...prev,
+        {
+          command,
+          result: fuelErrorMessage || intl.formatMessage({ id: 'commands.fuelError' }),
+        },
+      ]);
+      return;
+    }
+
+    if (!fuelData || !fuelData.stations || fuelData.stations.length === 0) {
+      setOutput(prev => [
+        ...prev,
+        {
+          command,
+          result: intl.formatMessage({ id: 'commands.noFuelStations' }),
+        },
+      ]);
+      return;
+    }
+
+    // 💡 Tankstellen-Daten korrekt typisieren
+    const stationList = fuelData.stations
+      .map((station: FuelStation) => {
+        // 🛠 Falls Straße oder Stadt fehlt → Ersatzwert
+        const address =
+          [station.street, station.houseNumber, station.place].filter(Boolean).join(' ') ||
+          'Unbekannte Adresse';
+
+        return `${station.brand}: ${station.price.toFixed(3)} € @ ${address}`;
+      })
+      .join('\n');
+
+    setOutput(prev => [
+      ...prev,
+      {
+        command,
+        result: `${intl.formatMessage({
+          id: 'commands.fuelResults',
+        })}\n${stationList}`,
+      },
+    ]);
     return;
   }
 

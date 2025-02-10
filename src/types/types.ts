@@ -1,5 +1,6 @@
-import Themes from "../../themes.json";
-import { IntlShape } from "react-intl";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import Themes from '../../themes.json';
+import { IntlShape } from 'react-intl';
 export interface OutputEntry {
   command: string;
   result: string;
@@ -31,12 +32,8 @@ export interface Theme {
 export interface InputProps {
   input: string;
   setInput: React.Dispatch<React.SetStateAction<string>>;
-  setOutput: React.Dispatch<
-    React.SetStateAction<{ command: string; result: string }[]>
-  >;
-  setCurrentTheme: React.Dispatch<
-    React.SetStateAction<(typeof Themes)[0] | null>
-  >;
+  setOutput: React.Dispatch<React.SetStateAction<{ command: string; result: string }[]>>;
+  setCurrentTheme: React.Dispatch<React.SetStateAction<(typeof Themes)[0] | null>>;
   setUsername: React.Dispatch<React.SetStateAction<string>>;
   currentTheme: {
     background: string;
@@ -51,4 +48,9 @@ export interface InputProps {
   projects: { title: string; description: string; link: string }[];
   blogEntries: { title: string; date: string; content: string; link: string }[];
   setIsProcessing: React.Dispatch<React.SetStateAction<boolean>>;
+  // ✅ Neue Props für Treibstoff-API
+  fuelData: any;
+  fuelLoading: boolean;
+  fuelError: boolean;
+  fuelErrorMessage: string | null;
 }
