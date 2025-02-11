@@ -1,0 +1,28 @@
+name: Deploy to FTP Server
+
+on:
+  push:
+    branches:
+      - main # Ändere dies, falls du einen anderen Branch deployen möchtest
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Install dependencies and build project
+        run: |
+          npm install
+          npm run build
+
+      - name: 🚀 Deploy to FTP server
+        uses: SamKirkland/FTP-Deploy-Action@v4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/ # Falls dein Build-Ordner `build` heißt, ändere `dist/` zu `build/`
+          server-dir: /public_html/ # Passe dies an, falls dein FTP-Server einen anderen Zielordner nutzt
