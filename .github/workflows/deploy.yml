@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: 📥 Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@vmain
 
       - name: 🔧 Install dependencies and build project
         run: |
@@ -19,10 +19,10 @@ jobs:
           npm run build
 
       - name: 🚀 Deploy to FTP server
-        uses: lukaszfiszer/ftp-action@v1
+        uses: SamKirkland/FTP-Deploy-Action@v4.0.0
         with:
-          host: ${{ secrets.FTP_HOST }}
-          user: ${{ secrets.FTP_USERNAME }}
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/ # Falls dein Build-Ordner `build` heißt, ersetze `dist/` durch `build/`
-          remote-dir: /public_html/ # Passe dies an, falls dein FTP-Server einen anderen Zielordner nutzt
+          local-dir: ./dist/ # Falls dein Build-Ordner `build` heißt, ändere `dist/` zu `build/`
+          server-dir: /public_html/ # Passe dies an, falls dein FTP-Server einen anderen Zielordner nutzt
