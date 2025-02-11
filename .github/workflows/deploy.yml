@@ -29,4 +29,8 @@ jobs:
           local-dir: ./dist/ # Falls dein Build-Ordner `build` heißt, ändere `dist/` zu `build/`
           server-dir: /public_html/ # Passe dies an, falls dein FTP-Server einen anderen Zielordner nutzt
           protocol: ftps
+          security: strict # Setzt TLS-Verschlüsselung erzwungen
+          timeout: 60000 # Erhöht das Timeout auf 60 Sekunden
           dry-run: false
+          passive: true
+          debug: true
