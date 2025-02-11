@@ -17,6 +17,9 @@ jobs:
         run: |
           npm install
           npm run build
+      - name: 🔎 Debugging: Zeige den Inhalt des Build-Ordners
+        run: ls -la ./dist/
+
 
       - name: 🚀 Deploy to FTP server
         uses: SamKirkland/FTP-Deploy-Action@v4.0.0
@@ -27,3 +30,5 @@ jobs:
           local-dir: ./dist/ # Falls dein Build-Ordner `build` heißt, ändere `dist/` zu `build/`
           server-dir: /public_html/ # Passe dies an, falls dein FTP-Server einen anderen Zielordner nutzt
           protocol: ftps
+          dry-run: false
+
