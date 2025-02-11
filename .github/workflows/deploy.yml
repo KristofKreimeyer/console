@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: 📥 Checkout Repository
-        uses: actions/checkout@v4.3.4
+        uses: actions/checkout@v3
 
       - name: 🔧 Install dependencies and build project
         run: |
@@ -19,7 +19,7 @@ jobs:
           npm run build
 
       - name: 🚀 Deploy to FTP server
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: SamKirkland/FTP-Deploy-Action@v3
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
