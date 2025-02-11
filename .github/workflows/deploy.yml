@@ -17,9 +17,8 @@ jobs:
         run: |
           npm install
           npm run build
-      - name: 🔎 Debugging: Zeige den Inhalt des Build-Ordners
+      - name: 🔎 Debugging Zeige den Inhalt des Build-Ordners
         run: ls -la ./dist/
-
 
       - name: 🚀 Deploy to FTP server
         uses: SamKirkland/FTP-Deploy-Action@v4.0.0
