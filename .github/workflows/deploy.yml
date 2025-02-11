@@ -26,3 +26,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/ # Falls dein Build-Ordner `build` heißt, ändere `dist/` zu `build/`
           server-dir: /public_html/ # Passe dies an, falls dein FTP-Server einen anderen Zielordner nutzt
+          protocol: ftps
