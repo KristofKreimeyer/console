@@ -1,10 +1,10 @@
-import StartScreen from "./components/StartScreen";
-import Terminal from "./components/Terminal";
+import StartScreen from './components/StartScreen';
+import Terminal from './components/Terminal';
 
 function App() {
-  const hasBooted = localStorage.getItem("hasBooted") === "true";
+  const hasBooted = localStorage.getItem('hasBooted') === 'true';
 
-  return <>{!hasBooted ? <StartScreen /> : <Terminal />}</>;
+  return <main>{!hasBooted ? <StartScreen /> : <Terminal />}</main>;
 }
 
 export default App;

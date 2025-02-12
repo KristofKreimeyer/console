@@ -87,6 +87,12 @@ const Terminal: React.FC = () => {
       transition={{ duration: 1 }}
       onClick={handleFocus}
     >
+      <header>
+        <h1 className="hidden">
+          {language} {isProcessing}
+        </h1>
+      </header>
+
       {/* Boot-Sequenz ohne Prompt */}
       {isBooting ? (
         <div>
@@ -126,9 +132,9 @@ const Terminal: React.FC = () => {
       )}
       {/* Scanline-Effekt */}
       <div className="absolute inset-0 pointer-events-none scanline hidden lg:block"></div>
-      <div className="hidden">
-        {language} {isProcessing}
-      </div>
+      <footer className="hidden">
+        <p>&copy; {new Date().getFullYear()} Kristof Kreimeyer</p>
+      </footer>
     </motion.div>
   );
 };

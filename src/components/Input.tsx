@@ -58,6 +58,7 @@ const Input: React.FC<InputProps> = ({
         caretColor: currentTheme?.cursorColor,
       }}
       autoFocus
+      aria-labelledby="Input Field for Terminal"
     />
   );
 };
