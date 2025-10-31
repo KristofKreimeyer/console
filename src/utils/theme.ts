@@ -1,4 +1,4 @@
-import Themes from "../../themes.json";
+import Themes from '../../themes.json';
 
 const help = `Usage: theme [arg]
 Args:
@@ -18,20 +18,16 @@ export const theme = async (
   }
 
   switch (args[0]) {
-    case "ls": {
-      let result = Themes.map((theme) => theme.name.toLowerCase()).join(", ");
-      result += "\n\n";
-      result += `You can preview all these themes <a href="https://github.com/m4tt72/terminal/tree/master/docs/themes">in the docs</a>`;
-
+    case 'ls': {
+      let result = Themes.map(theme => theme.name.toLowerCase()).join(', ');
+      result += '\n\n';
       return result;
     }
 
-    case "set": {
+    case 'set': {
       const selectedTheme = args[1];
 
-      return callback
-        ? callback(selectedTheme)
-        : `Theme ${selectedTheme} set without callback`;
+      return callback ? callback(selectedTheme) : `Theme ${selectedTheme} set without callback`;
     }
 
     default:

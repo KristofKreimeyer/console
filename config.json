@@ -1,12 +1,11 @@
 {
-  "bioUrl": "https://raw.githubusercontent.com/m4tt72/m4tt72/master/README.md",
   "social": {
     "instagram": "krstfkrmyr",
     "github": "KristofKreimeyer",
     "linkedin": "kristof-kreimeyer"
   },
-  "themeDark": "gruvboxdark",
-  "themeLight": "gruvbox",
+  "themeDark": "3024night",
+  "themeLight": "3024day",
   "email": "kontakt@kristof-kreimeyer.de",
   "password": "secret123"
 }
