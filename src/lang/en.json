@@ -50,5 +50,6 @@
   "commands.loadingFuelData": "Loading fuel prices...",
   "commands.noFuelStations": "No fuel stations found nearby.",
   "commands.fuelResults": "Fuel stations and prices:",
-  "commands.fuelError": "Error fetching fuel prices."
+  "commands.fuelError": "Error fetching fuel prices.",
+  "commands.skills": "Shows technical skills"
 }

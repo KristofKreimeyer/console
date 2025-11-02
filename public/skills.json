@@ -1,0 +1,19 @@
+{
+  "frontend": [
+    { "name": "React", "level": 5 },
+    { "name": "TypeScript", "level": 4 },
+    { "name": "Vue", "level": 4 },
+    { "name": "HTML/CSS", "level": 5 },
+    { "name": "TailwindCSS", "level": 4 }
+  ],
+  "accessibility": [
+    { "name": "Accessibility", "level": 5 },
+    { "name": "UX/UI Thinking", "level": 4 }
+  ],
+  "tools": [
+    { "name": "Git / GitHub", "level": 5 },
+    { "name": "Storybook", "level": 4 },
+    { "name": "Agile / Scrum", "level": 4 },
+    { "name": "Figma", "level": 4 }
+  ]
+}

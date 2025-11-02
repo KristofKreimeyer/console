@@ -50,5 +50,6 @@
   "commands.loadingFuelData": "Lade Kraftstoffpreise...",
   "commands.noFuelStations": "Keine Tankstellen in der Nähe gefunden.",
   "commands.fuelResults": "Tankstellen und Preise:",
-  "commands.fuelError": "Fehler beim Abrufen der Tankstellenpreise."
+  "commands.fuelError": "Fehler beim Abrufen der Tankstellenpreise.",
+  "commands.skills": "Zeigt die technischen Fähigkeiten an."
 }

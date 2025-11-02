@@ -19,6 +19,7 @@ import { checkAndSetGreeting } from './greetings';
 import { IntlShape } from 'react-intl';
 import { fetchWeather } from '../hooks/useWeather';
 import { FuelStation } from '../hooks/useFuel';
+import skillsData from '../../public/skills.json';
 
 // Persist FileSystem in localStorage
 const saveFileSystem = () => {
@@ -350,6 +351,34 @@ export const processCommand = async (
     return;
   }
 
+  if (cmd === 'skills') {
+    const formatSection = (title: string, items: { name: string; level: number }[]) => {
+      const icons: Record<string, string> = {
+        frontend: '🔧',
+        accessibility: '♿',
+        tools: '🧰',
+      };
+      const icon = icons[title.toLowerCase()] || '💡';
+      const list = items
+        .map(
+          skill =>
+            `• ${skill.name.padEnd(20, '.')} ${'★'.repeat(skill.level)}${'☆'.repeat(
+              5 - skill.level
+            )}`
+        )
+        .join('\n');
+
+      return `\n${icon} ${title.charAt(0).toUpperCase() + title.slice(1)}\n${list}`;
+    };
+
+    const outputSections = Object.entries(skillsData)
+      .map(([section, skills]) => formatSection(section, skills as any))
+      .join('\n');
+
+    setOutput(prev => [...prev, { command, result: outputSections.trim() }]);
+    return;
+  }
+
   let response = '';
   switch (cmd.toLowerCase()) {
     case 'help':
@@ -389,6 +418,8 @@ export const processCommand = async (
         id: 'commands.pwd',
       })}\n  - echo \\"text\\" > file: ${intl.formatMessage({
         id: 'commands.echo',
+      })}\n  - skills: ${intl.formatMessage({
+        id: 'commands.skills',
       })}`;
       break;
     case 'about':
