@@ -6,7 +6,7 @@
   "commands.availableCommands": "Available commands:",
   "commands.help": "Shows this help message.",
   "commands.clear": "Clears the terminal.",
-  "commands.about": "Shows information about the app.",
+  "commands.about": "This interactive terminal is my digital portfolio. It reflects my love for technology, clean interfaces, and creative storytelling in code.",
   "commands.theme": "Change the terminal theme.",
   "commands.setName": "Set your username.",
   "commands.instagram": "Opens the Instagram profile.",

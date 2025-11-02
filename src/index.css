@@ -54,3 +54,44 @@ body {
 html {
   scrollbar-width: none;
 }
+
+.custom-cursor {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1em;
+  background-color: var(--cursor-color, #00ff00);
+  margin-left: 2px;
+  border-radius: 2px;
+  vertical-align: middle;
+  animation: cursorPulse 1.2s ease-in-out infinite;
+  transition: opacity 0.15s ease;
+}
+
+@keyframes cursorPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.25);
+  }
+}
+
+/* kurze "Flash"-Animation, wenn man tippt */
+@keyframes cursorFlash {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+.cursor-flash {
+  animation: cursorFlash 0.15s ease;
+}
