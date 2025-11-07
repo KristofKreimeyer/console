@@ -16,6 +16,7 @@ import { useIntl } from 'react-intl';
 import { useProjects } from '../hooks/useProjects';
 import { useBlogEntries } from '../hooks/useBlogEntries';
 import { useFuel } from '../hooks/useFuel';
+import StatusBar from './StatusBar';
 
 const Terminal: React.FC = () => {
   const [output, setOutput] = useState<{ command: string; result: string }[]>([]);
@@ -135,6 +136,12 @@ const Terminal: React.FC = () => {
       <footer className="hidden">
         <p>&copy; {new Date().getFullYear()} Kristof Kreimeyer</p>
       </footer>
+
+      <StatusBar
+        username={username}
+        themeName={currentTheme?.name || 'Default'}
+        language={language}
+      ></StatusBar>
     </motion.div>
   );
 };
